@@ -148,8 +148,8 @@ def run_notebook(k: int, l: int) -> dict:  # noqa: E741
             exec(src, ns)  # noqa: S102 - the course notebook, a trusted local file
     spec = ns["specEC8"]
     out = {r.ref_key: float(ns[r.ref_key]) for r in ROWS if r.ref_key in ns}
-    out.update(ag=float(ns["agR"] * ns["γI"]), S=float(spec.S), TB=float(spec.TB),
-               TC=float(spec.TC), TD=float(spec.TD), ground_type=str(ns["ground_type"]))
+    out.update(ag=float(ns["agR"] * ns["γI"]), S=float(spec.s), TB=float(spec.tb),
+               TC=float(spec.tc), TD=float(spec.td), ground_type=str(ns["ground_type"]))
     return out
 
 
