@@ -98,7 +98,7 @@ ROWS = [
     Row("B46", "M", "M", "t", "Ιδιοπερίοδος και μάζα", "M = (g_Δ,ολ + 0.3·q_Δ)·L / g"),
     Row("B47", "γI", "γI", "-", "Σεισμική δράση", "γI = 1.2 (κατηγορία σπουδαιότητας III)", "input"),
     Row("B48", "agR", "agR", "g ή m/s²", "Σεισμική δράση",
-        "Ζώνη από το κ: κ ≤ 3 → Ζώνη II, 4 ≤ κ ≤ 7 → Ζώνη III, κ ≥ 8 → Ζώνη I. "
+        "Ζώνη από το λ: λ ≤ 3 → Ζώνη II, 4 ≤ λ ≤ 7 → Ζώνη III, λ ≥ 8 → Ζώνη I. "
         "Έλεγξε την agR που αντιστοιχεί στη ζώνη.", "accel_g"),
     Row("B49", "ag", "ag", "g ή m/s²", "Σεισμική δράση", "ag = γI·agR", "accel_g"),
     Row("B51", "S", "S", "-", "Σεισμική δράση",
@@ -410,10 +410,10 @@ def check_workbook(src) -> Result:
         res.teacher_notes.append(f"T = {T_chk.student:.4g}s, αναμενόμενη {ref['period']:.4g}s "
                                  f"({T_chk.rel * 100:.0f}%).")
     if checks["B48"].status == "bad":
-        zone = "II" if k <= 3 else ("I" if k >= 8 else "III")
-        res.notes.append(f"Λάθος agR. Για κ = {k} η κατασκευή είναι στη Ζώνη {zone}: έλεγξε την "
+        zone = "II" if l <= 3 else ("I" if l >= 8 else "III")
+        res.notes.append(f"Λάθος agR. Για λ = {l} η κατασκευή είναι στη Ζώνη {zone}: έλεγξε την "
                          "agR που αντιστοιχεί στη ζώνη.")
-        res.teacher_notes.append(f"agR: για κ = {k} → {ref['agR']}g.")
+        res.teacher_notes.append(f"agR: για λ = {l} → {ref['agR']}g.")
     if any(checks[a].status == "bad" for a in ("B51", "B52", "B53")):
         res.notes.append(f"Λάθος κατηγορία εδάφους για λ = {l}: δες την περιγραφή του εδάφους "
                          "στην εκφώνηση και τον Πίνακα 3.1 του EC8.")
