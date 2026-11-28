@@ -14,16 +14,22 @@ CLI::
 
     uv run python tools/grading/test2_2026.py report   <submissions dir> <out .md>
     uv run python tools/grading/test2_2026.py feedback <submissions dir> <out dir> [comments.json]
+    uv run python tools/grading/test2_2026.py table
+
+``table`` precomputes the solution for all (κ, λ) into ``test2_2026_reference.json``, so the
+Streamlit app does not need OpenSees. Rebuild it (and commit it) after changing the notebook.
 """
 from __future__ import annotations
 
 import contextlib
 import functools
+import hashlib
 import io
 import json
 import re
 import sys
 import threading
+import warnings
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +43,7 @@ from openpyxl.styles import Alignment, Font, PatternFill  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 NOTEBOOK = (REPO / "ihu-courses-jupyters" / "ihu" / "skyrodema_ii" / "homework_2026-27"
             / "betonII_sap_01_2026.ipynb")
+TABLE = Path(__file__).with_name("test2_2026_reference.json")  # built by `table`
 G = 9.81
 
 TOL_OK = 0.01      # ≤ 1 %: correct
@@ -128,18 +135,60 @@ def _notebook_sources(path: Path = NOTEBOOK) -> list[str]:
     return [s for s in srcs if s.strip() and not re.match(r"^\s*κ\s*=", s)]
 
 
-@functools.lru_cache(maxsize=128)
-def reference(k: int, l: int) -> dict:  # noqa: E741
-    """Solution values for κ, λ, keyed as in ``Row.ref_key`` (plus spectrum and ground data)."""
+def notebook_fingerprint() -> str:
+    """sha256 of the notebook's code (outputs excluded, so re-running does not change it)."""
+    return hashlib.sha256("\n\0".join(_notebook_sources()).encode("utf-8")).hexdigest()
+
+
+def run_notebook(k: int, l: int) -> dict:  # noqa: E741
+    """Run the notebook for κ, λ (needs openseespy) and return the solution values."""
     ns: dict = {"κ": k, "λ": l}
     with _LOCK, contextlib.redirect_stdout(io.StringIO()):
         for src in _notebook_sources():
             exec(src, ns)  # noqa: S102 - the course notebook, a trusted local file
     spec = ns["specEC8"]
-    out = {r.ref_key: ns[r.ref_key] for r in ROWS if r.ref_key in ns}
-    out.update(ag=ns["agR"] * ns["γI"], S=spec.S, TB=spec.TB, TC=spec.TC, TD=spec.TD,
-               ground_type=ns["ground_type"])
+    out = {r.ref_key: float(ns[r.ref_key]) for r in ROWS if r.ref_key in ns}
+    out.update(ag=float(ns["agR"] * ns["γI"]), S=float(spec.S), TB=float(spec.TB),
+               TC=float(spec.TC), TD=float(spec.TD), ground_type=str(ns["ground_type"]))
     return out
+
+
+def build_table(path: Path = TABLE) -> None:
+    """Precompute the solution for all 100 (κ, λ) pairs, so the web app needs no OpenSees."""
+    values = {f"{k},{l}": run_notebook(k, l) for k in range(10) for l in range(10)}  # noqa: E741
+    data = {"notebook": NOTEBOOK.name, "notebook_sha256": notebook_fingerprint(),
+            "values": values}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+@functools.lru_cache(maxsize=1)
+def _table() -> dict | None:
+    if not TABLE.exists():
+        return None
+    data = json.loads(TABLE.read_text(encoding="utf-8"))
+    data["fresh"] = data["notebook_sha256"] == notebook_fingerprint()
+    return data
+
+
+@functools.lru_cache(maxsize=128)
+def reference(k: int, l: int) -> dict:  # noqa: E741
+    """Solution values for κ, λ, keyed as in ``Row.ref_key`` (plus spectrum and ground data).
+
+    From the precomputed table when it matches the notebook's code. Otherwise the notebook is
+    run; if that is not possible (no OpenSees, e.g. on Streamlit Cloud), the stale table is
+    used with a warning.
+    """
+    tab = _table()
+    if tab is not None and tab["fresh"]:
+        return tab["values"][f"{k},{l}"]
+    try:
+        return run_notebook(k, l)
+    except (ImportError, RuntimeError):
+        if tab is None:
+            raise
+        warnings.warn(f"{TABLE.name} is out of date with {NOTEBOOK.name}: rebuild it with "
+                      "`test2_2026.py table`.", stacklevel=2)
+        return tab["values"][f"{k},{l}"]
 
 
 def sd_ec8(T, ag, S, TB, TC, TD, q, beta=0.2):
@@ -545,6 +594,10 @@ def _submissions(folder: Path) -> list[Path]:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["table"]:
+        build_table()
+        print("written", TABLE, "for notebook sha256", notebook_fingerprint()[:12])
+        return 0
     if len(argv) < 3 or argv[0] not in ("report", "feedback"):
         print(__doc__)
         return 2
