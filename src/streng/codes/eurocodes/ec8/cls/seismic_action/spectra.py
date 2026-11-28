@@ -39,6 +39,7 @@ class SpectraEc8:
         η (float): value of the damping correction factor
         q (float): behaviour factor
         β (float): lower bound factor for the horizontal design spectrum. Recommended value for β is 0.2
+        national_annex (str): national annex used for TD. Options are: 'default', 'greek'
 
     """
     αgR: float
@@ -48,13 +49,15 @@ class SpectraEc8:
     η: float = 1.0
     q: float = 1.0
     β: float = 0.2
+    national_annex: str = 'default'
 
     def __post_init__(self):
         self.αg = self.γI * self.αgR
         self.S = spec_raw.S(ground_type=self.ground_type, spectrum_type=self.spectrum_type)
         self.TB = spec_raw.TB(ground_type=self.ground_type, spectrum_type=self.spectrum_type)
         self.TC = spec_raw.TC(ground_type=self.ground_type, spectrum_type=self.spectrum_type)
-        self.TD = spec_raw.TD(ground_type=self.ground_type, spectrum_type=self.spectrum_type)
+        self.TD = spec_raw.TD(ground_type=self.ground_type, spectrum_type=self.spectrum_type,
+                              national_annex=self.national_annex)
 
     def Se(self, T):
         """
