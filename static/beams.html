@@ -1,0 +1,949 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ασκήσεις δοκών Ο/Σ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Sans+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<!--
+  os1 - Interactive beam exercises (D1-D6). Hand-written source, self-contained (no server).
+  Method and tables as notes ch. 6 (examples 2, 4, 5, 6) and m02-bending-uls/beams.qmd:
+  alpha_cc = 0.85, gamma_c = 1.5, gamma_s = 1.15, B500C; tbl-beam-mu-omega (= strex
+  mu_omega_table), tbl-beam-mu-omega12, tbl-beam-tbeam-2, tbl-beam-rhomin-ec8,
+  tbl-beam-rhomax-ec8 (DCM), tbl-beam-bars-in-row; mu_lim = 0.296; provided steel accepted
+  when >= 0.95 A_s. Sign of N: compression negative (as the notes).
+  Engine: each exercise = generator + list of steps; the checker compares the student's value
+  with the exact chain and with the chain built on the student's own earlier values.
+  Exercise selected by #d1 ... #d6; data by the seed ("κωδικός άσκησης").
+-->
+<style>
+/* Layout: one worksheet column; exercise chips, statement (figure + data), numbered steps
+   (a real sequence), reference tables folded at the end. Blueprint-ink accent, cool paper. */
+:root {
+  --paper: #f5f7fa; --sheet: #ffffff; --ink: #18212d; --muted: #5b6878; --rule: #d5dce5;
+  --grid: #e9eef4; --accent: #1f4f8f; --accent-soft: #e3ecf8; --ok: #1d7a46; --ok-soft: #e2f3e9;
+  --warn: #9a6200; --warn-soft: #fbf0d9; --bad: #b3261e; --bad-soft: #fbe4e2; --load: #b3261e;
+  --conc: #e4e9f0;
+  --f-head: "Fira Sans Condensed", "Fira Sans", "Segoe UI", Arial, sans-serif;
+  --f-body: "Fira Sans", "Segoe UI", Arial, sans-serif;
+  --f-num: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10151c; --sheet: #171e27; --ink: #e4e9f0; --muted: #9aa7b6; --rule: #2c3745;
+    --grid: #1d2631; --accent: #8db7ef; --accent-soft: #1d2d44; --ok: #6cc596; --ok-soft: #16302a;
+    --warn: #e3b45a; --warn-soft: #33290f; --bad: #f08a80; --bad-soft: #3a1d1b; --load: #f08a80;
+    --conc: #243040; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10151c; --sheet: #171e27; --ink: #e4e9f0; --muted: #9aa7b6; --rule: #2c3745;
+  --grid: #1d2631; --accent: #8db7ef; --accent-soft: #1d2d44; --ok: #6cc596; --ok-soft: #16302a;
+  --warn: #e3b45a; --warn-soft: #33290f; --bad: #f08a80; --bad-soft: #3a1d1b; --load: #f08a80;
+  --conc: #243040; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font: 400 15.5px/1.55 var(--f-body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.02rem; }
+.eyebrow { font: 600 0.75rem/1 var(--f-head); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.num, input, select, code { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+sub, sup { font-size: 0.72em; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+
+nav.ex { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.ex a { font: 500 0.88rem/1 var(--f-body); color: var(--accent); text-decoration: none; padding: 8px 12px;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); }
+nav.ex a b { font-family: var(--f-num); margin-right: 6px; }
+nav.ex a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--sheet); }
+header { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
+header .titles { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 360px; }
+.codebox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.codebox label { font-size: 0.85rem; color: var(--muted); }
+.codebox input { width: 6.5em; }
+
+input[type="text"], input[type="number"], select {
+  font-size: 0.95rem; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--sheet); color: var(--ink);
+}
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, nav.ex a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+button { font: 500 0.9rem/1 var(--f-body); padding: 9px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--sheet); }
+button.ghost { background: transparent; color: var(--accent); }
+button.link { border: none; background: none; color: var(--accent); padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px; }
+button:hover { filter: brightness(1.08); }
+
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.data { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 18px; margin: 0; }
+.data div { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: 6px; }
+.data dt { font-size: 0.8rem; color: var(--muted); }
+.data dd { margin: 0; font: 600 1.02rem var(--f-num); }
+.figs { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: center;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px; border-radius: 8px; padding: 12px; }
+.figs svg { display: block; max-width: 100%; height: auto; }
+.figs .beam { flex: 3 1 340px; min-width: 0; }
+.figs .sec { flex: 0 1 300px; min-width: 0; }
+.task { border-left: 3px solid var(--accent); padding-left: 12px; }
+
+.progress { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.meter { flex: 1 1 200px; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+
+ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.step:first-child { border-top: none; padding-top: 4px; }
+.step .n { font: 600 1rem/1.9rem var(--f-num); color: var(--accent); text-align: center;
+  border: 1px solid var(--accent); border-radius: 50%; width: 1.9rem; height: 1.9rem; }
+.step.ok .n { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+.step.bad .n { border-color: var(--bad); color: var(--bad); }
+.step.half .n { border-color: var(--warn); color: var(--warn); }
+.step .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.step .q { font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row .sym { font-family: var(--f-num); min-width: 5.2em; }
+.row input[type="text"] { width: 9em; }
+.row .unit { color: var(--muted); font-size: 0.9rem; min-width: 3.4em; }
+.fb { border-radius: 6px; padding: 8px 11px; font-size: 0.93rem; }
+.fb.ok { background: var(--ok-soft); color: var(--ok); }
+.fb.bad { background: var(--bad-soft); color: var(--bad); }
+.fb.half { background: var(--warn-soft); color: var(--warn); }
+.hint, .sol { font-size: 0.93rem; padding: 9px 12px; border-radius: 6px; background: var(--accent-soft); overflow-wrap: anywhere; }
+.eq { font-family: var(--f-num); font-size: 0.88rem; }
+.radios { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.radios label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+.full { display: flex; flex-direction: column; gap: 8px; }
+.full .eq { background: var(--accent-soft); padding: 7px 10px; border-radius: 6px; overflow-wrap: anywhere; }
+.full .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+details.ref { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 18px; }
+details.ref summary { cursor: pointer; font: 600 1rem var(--f-head); }
+details.ref[open] summary { margin-bottom: 12px; }
+.tables { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.tables > div { min-width: 0; max-width: 100%; overflow-x: auto; display: flex; flex-direction: column; gap: 14px; }
+table { border-collapse: collapse; font-size: 0.82rem; }
+th, td { padding: 3px 8px; border-bottom: 1px solid var(--rule); text-align: center; }
+th { font-family: var(--f-head); font-weight: 600; color: var(--muted); }
+td { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+caption { caption-side: top; text-align: left; font-size: 0.82rem; color: var(--muted); padding-bottom: 6px; max-width: 36em; }
+.mw { display: flex; gap: 14px; }
+footer { font-size: 0.82rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <nav class="ex" id="exNav" aria-label="Ασκήσεις"></nav>
+  <header>
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow"></span>
+      <h1 id="exTitle"></h1>
+      <p class="muted">Λύσε στο χαρτί, γράψε τα ενδιάμεσα αποτελέσματα και έλεγξέ τα βήμα-βήμα.</p>
+    </div>
+    <form class="codebox" id="codeForm">
+      <label for="code">Κωδικός άσκησης</label>
+      <input type="number" id="code" min="1" max="99999" step="1">
+      <button type="submit" class="ghost">Φόρτωση</button>
+      <button type="button" id="newBtn">Νέα δεδομένα</button>
+    </form>
+  </header>
+
+  <section class="sheet" aria-labelledby="stTitle">
+    <h2 id="stTitle">Εκφώνηση</h2>
+    <p id="stText"></p>
+    <div class="figs" id="figs"></div>
+    <dl class="data" id="dataList"></dl>
+    <p class="task" id="task"></p>
+  </section>
+
+  <section class="sheet" aria-labelledby="solTitle">
+    <div class="progress">
+      <h2 id="solTitle">Λύση βήμα-βήμα</h2>
+      <span class="num" id="score"></span>
+      <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="row">
+      <button type="button" id="checkAll">Έλεγχος όλων</button>
+      <button type="button" class="ghost" id="clearAll">Καθαρισμός</button>
+      <button type="button" class="ghost" id="showFull">Πλήρης λύση</button>
+    </div>
+    <div class="full" id="full" hidden></div>
+  </section>
+
+  <details class="ref" id="refBox">
+    <summary>Πίνακες των σημειώσεων</summary>
+    <div class="tables" id="tables"></div>
+  </details>
+
+  <footer>
+    Μέθοδος και πίνακες όπως στις σημειώσεις, κεφ. 6: α<sub>cc</sub> = 0.85, γ<sub>c</sub> = 1.50,
+    γ<sub>s</sub> = 1.15, B500C, μ<sub>lim</sub> = 0.296 (ορθογωνική), ρ<sub>min</sub> και ρ<sub>max</sub>
+    κατά EC8 (ΚΠΜ). Αξονικό: θλίψη αρνητική. Ο έλεγχος δέχεται απόκλιση έως 1% (στρογγυλεύσεις) και, αν ένα
+    βήμα είναι λάθος, ελέγχει τα επόμενα με τη δική σου τιμή.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const PAGE = { prefix: "os1-beams", first: "d1", letter: "Δ", eyebrow: "Ο/Σ Ι · Δοκοί · Άσκηση", docTitle: "Ασκήσεις δοκών Ο/Σ",
+  rounding: "Στρογγύλευσε όπως στις σημειώσεις (2 δεκαδικά για τάσεις και ροπές, 3–4 για λόγους, μ και ω)." };
+// =====================================================================================
+// Tables of the notes
+// =====================================================================================
+const MU_OMEGA = [[0.01,0.0101],[0.02,0.0202],[0.03,0.0305],[0.04,0.0409],[0.05,0.0514],[0.06,0.0620],
+  [0.07,0.0727],[0.08,0.0836],[0.09,0.0946],[0.10,0.1057],[0.11,0.1170],[0.12,0.1285],[0.13,0.1401],
+  [0.14,0.1518],[0.15,0.1638],[0.16,0.1759],[0.17,0.1882],[0.18,0.2007],[0.19,0.2134],[0.20,0.2263],
+  [0.21,0.2395],[0.22,0.2529],[0.23,0.2665],[0.24,0.2804],[0.25,0.2946],[0.26,0.3091],[0.27,0.3239],
+  [0.28,0.3391],[0.29,0.3546],[0.30,0.3706],[0.31,0.3869],[0.32,0.4038],[0.33,0.4211],[0.34,0.4391],
+  [0.35,0.4576],[0.36,0.4768],[0.37,0.4968]];
+const MU_LIM = 0.296;
+// tbl-beam-mu-omega12: rows mu = 0.30 ... 0.70; columns d2/d = 0.05, 0.10, 0.15, 0.17: [w1, w2]
+const D2D = [0.05, 0.10, 0.15, 0.17];
+const MU12 = [0.30,0.32,0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48,0.50,0.52,0.54,0.56,0.58,0.60,0.62,0.64,0.66,0.68,0.70];
+const W12 = [
+ [[.368,.004],[.369,.004],[.369,.005],[.369,.005]], [[.389,.025],[.391,.027],[.392,.028],[.393,.029]],
+ [[.410,.046],[.413,.049],[.416,.052],[.417,.053]], [[.432,.067],[.435,.071],[.439,.075],[.441,.077]],
+ [[.453,.088],[.458,.093],[.463,.099],[.465,.101]], [[.474,.109],[.480,.115],[.487,.122],[.489,.125]],
+ [[.495,.130],[.502,.138],[.510,.146],[.514,.149]], [[.516,.151],[.524,.160],[.534,.169],[.538,.173]],
+ [[.537,.173],[.546,.182],[.557,.193],[.562,.197]], [[.558,.194],[.569,.204],[.581,.216],[.586,.222]],
+ [[.579,.215],[.591,.227],[.604,.240],[.610,.246]], [[.600,.236],[.613,.249],[.628,.263],[.634,.270]],
+ [[.621,.257],[.635,.271],[.651,.287],[.658,.294]], [[.642,.278],[.658,.293],[.675,.310],[.682,.318]],
+ [[.663,.299],[.680,.315],[.698,.334],[.706,.342]], [[.684,.320],[.702,.338],[.722,.358],[.730,.366]],
+ [[.705,.341],[.724,.360],[.745,.381],[.755,.390]], [[.726,.362],[.746,.382],[.769,.405],[.779,.414]],
+ [[.747,.383],[.769,.404],[.792,.428],[.803,.438]], [[.768,.404],[.791,.427],[.816,.452],[.827,.463]],
+ [[.789,.425],[.813,.449],[.839,.475],[.851,.487]]];
+// tbl-beam-tbeam-2: h_f/d = 0.20, 0.30, 0.40; b_eff/b_w = 10, 5, 3, 2, 1; rows mu = 0.02 ... 0.28
+const TMU = [0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16,0.18,0.20,0.22,0.24,0.26,0.28];
+const TBASE = [.020,.041,.062,.084,.106,.128,.152,.176,.201,.226,.253,.280,.309,.339];
+const TRAT = [10, 5, 3, 2, 1];
+const THF = [0.20, 0.30, 0.40];
+function tcol(over, cut) { const a = TBASE.slice(); Object.entries(over).forEach(([i, v]) => a[i] = v); for (let i = cut; i < a.length; i++) a[i] = null; return a; }
+const TW = {
+  0.20: { 10: tcol({8: .200}, 9), 5: tcol({8: .200, 9: .228}, 10), 3: tcol({8: .200, 9: .227}, 10), 2: tcol({9: .227, 10: .255}, 11), 1: tcol({}, 14) },
+  0.30: { 10: tcol({}, 12), 5: tcol({}, 12), 3: tcol({}, 13), 2: tcol({}, 13), 1: tcol({}, 14) },
+  0.40: { 10: tcol({}, 14), 5: tcol({}, 14), 3: tcol({}, 14), 2: tcol({}, 14), 1: tcol({}, 14) },
+};
+const TLIM = { 0.20: [[.192,.216],[.203,.233],[.219,.255],[.238,.282],[.296,.364]],
+               0.30: [[.255,.301],[.260,.308],[.266,.317],[.273,.329],[.296,.364]],
+               0.40: [[.291,.356],[.292,.357],[.293,.358],[.293,.360],[.296,.364]] };
+const RHO_MIN = {20: 2.20, 25: 2.60, 30: 2.90};       // ‰, tbl-beam-rhomin-ec8
+const RHO_MAX = {20: 7.47, 25: 9.34, 30: 11.20};      // ‰, tbl-beam-rhomax-ec8 (ΚΠΜ)
+const FCTM = {20: 2.2, 25: 2.6, 30: 2.9};
+const DIAMS = [12, 14, 16, 18, 20, 22, 25];
+const B_COLS = [250, 300, 350];
+const MAX_IN_ROW = {12:[5,7,8], 14:[5,6,8], 16:[5,6,7], 18:[4,6,7], 20:[4,5,6], 22:[4,5,6], 25:[3,4,5]};
+
+// ---------- interpolation helpers ----------
+function lerp(x, x0, x1, y0, y1) { return y0 + (x - x0) / (x1 - x0) * (y1 - y0); }
+function omegaOf(mu) {
+  const pts = [[0, 0], ...MU_OMEGA];
+  if (!(mu > 0)) return 0;
+  for (let i = 1; i < pts.length; i++) if (mu <= pts[i][0] + 1e-12) return lerp(mu, pts[i-1][0], pts[i][0], pts[i-1][1], pts[i][1]);
+  return NaN;
+}
+function rowsAround(xs, x) { for (let i = 1; i < xs.length; i++) if (x <= xs[i] + 1e-12) return i; return -1; }
+function omega12(mu, r) {            // [w1, w2] bilinear in mu and d2/d
+  const i = rowsAround(MU12, mu), j = rowsAround(D2D, r);
+  if (i < 1 || j < 1 || mu < MU12[0] - 1e-12 || r < D2D[0] - 1e-12) return [NaN, NaN];
+  const at = (k) => [0, 1].map(m => lerp(mu, MU12[i-1], MU12[i], W12[i-1][k][m], W12[i][k][m]));
+  const a = at(j - 1), b = at(j);
+  return [0, 1].map(m => lerp(r, D2D[j-1], D2D[j], a[m], b[m]));
+}
+function omegaTcol(mu, hf, ratio) {
+  const col = TW[hf][ratio]; const xs = [0, ...TMU], ys = [0, ...col];
+  const i = rowsAround(xs, mu); if (i < 1 || ys[i] == null || ys[i-1] == null) return NaN;
+  return lerp(mu, xs[i-1], xs[i], ys[i-1], ys[i]);
+}
+function omegaT(mu, hfd, ratio) {
+  const j = rowsAround(THF, hfd); if (j < 1 || hfd < THF[0] - 1e-12) return NaN;
+  return lerp(hfd, THF[j-1], THF[j], omegaTcol(mu, THF[j-1], ratio), omegaTcol(mu, THF[j], ratio));
+}
+function limT(hfd, ratio, k) {      // k = 0: mu_lim, 1: omega_lim
+  const j = rowsAround(THF, hfd); if (j < 1 || hfd < THF[0] - 1e-12) return NaN;
+  const c = TRAT.indexOf(ratio);
+  return lerp(hfd, THF[j-1], THF[j], TLIM[THF[j-1]][c][k], TLIM[THF[j]][c][k]);
+}
+const barArea = (n, D) => n * Math.PI * D * D / 400;
+const maxInRow = (D, b) => MAX_IN_ROW[D][B_COLS.indexOf(Math.round(b * 1000))];
+
+// ---------- formatting / parsing ----------
+const f = (x, n = 2) => Number.isFinite(x) ? x.toFixed(n) : "–";
+const cm = x => f(x * 100, 0);
+const parse = v => { if (v == null) return NaN; const t = String(v).trim().replace(",", "."); return t === "" ? NaN : Number(t); };
+const near = (v, e, rel = 0.01, abs = 0) => Number.isFinite(v) && Number.isFinite(e) && Math.abs(v - e) <= Math.max(rel * Math.abs(e), abs);
+const fcdOf = fck => 0.85 * fck / 1.5;
+const FYD = 500 / 1.15;
+const conc = p => `C${p.fck}/${p.fck + 5}`;
+const sgn = x => x < 0 ? `(${f(x)})` : f(x);
+
+// ---------- seeded random ----------
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+const range = (a, b, s) => { const o = []; for (let x = a; x <= b + 1e-9; x += s) o.push(Math.round(x * 1000) / 1000); return o; };
+
+// =====================================================================================
+// Reusable steps
+// =====================================================================================
+const S_FCD = { key: "fcd", q: "Τάση σχεδιασμού του σκυροδέματος", sym: "f<sub>cd</sub>", unit: "MPa",
+  val: p => fcdOf(p.fck),
+  hint: "f<sub>cd</sub> = α<sub>cc</sub> · f<sub>ck</sub> / γ<sub>c</sub>, με α<sub>cc</sub> = 0.85 και γ<sub>c</sub> = 1.50.",
+  sol: (p, c) => `f<sub>cd</sub> = 0.85 · ${p.fck} / 1.50 = ${f(c.fcd)} MPa`,
+  traps: [[p => p.fck / 1.5, "Ξέχασες τον συντελεστή α<sub>cc</sub> = 0.85."],
+          [p => 0.85 * p.fck, "Ξέχασες να διαιρέσεις με γ<sub>c</sub> = 1.50."],
+          [p => p.fck, "Αυτή είναι η χαρακτηριστική τιμή f<sub>ck</sub>, όχι η τιμή σχεδιασμού."]] };
+const S_FYD = { key: "fyd", q: "Τάση σχεδιασμού του χάλυβα B500C", sym: "f<sub>yd</sub>", unit: "MPa",
+  val: () => FYD,
+  hint: "f<sub>yd</sub> = f<sub>yk</sub> / γ<sub>s</sub>, με γ<sub>s</sub> = 1.15.",
+  sol: (p, c) => `f<sub>yd</sub> = 500 / 1.15 = ${f(c.fyd)} MPa`,
+  traps: [[() => 500, "Αυτή είναι η f<sub>yk</sub>· διαίρεσε με γ<sub>s</sub> = 1.15."],
+          [() => 500 / 1.5, "Ο συντελεστής ασφαλείας του χάλυβα είναι γ<sub>s</sub> = 1.15, όχι 1.50."]] };
+const S_D = { key: "d", q: "Στατικό ύψος", sym: "d", unit: "m", abs: 0.0015,
+  val: p => p.h - p.d1,
+  hint: "d = h − d<sub>1</sub>.",
+  sol: (p, c) => `d = ${f(p.h)} − ${f(p.d1)} = ${f(c.d)} m`,
+  traps: [[p => p.h, "Το d μετριέται έως το κέντρο βάρους του εφελκυόμενου οπλισμού: d = h − d<sub>1</sub>."],
+          [p => (p.h - p.d1) * 100, "Δώσε το d σε m."]] };
+// mu with a chosen width key ("b", "beff", "bw") and moment key ("M" or "Ms")
+function S_MU(bKey, mKey, bName) {
+  const Mof = (p, c) => c[mKey] ?? p[mKey];
+  return { key: "mu", q: "Ανηγμένη ροπή σχεδιασμού", sym: "μ<sub>Eds</sub>", unit: "–", dec: 4,
+    val: (p, c) => Mof(p, c) / (p[bKey] * c.d * c.d * c.fcd * 1000),
+    hint: `μ<sub>Eds</sub> = M<sub>Eds</sub> / (${bName} · d² · f<sub>cd</sub>). Μονάδες: kNm, m και f<sub>cd</sub> σε kN/m² (MPa · 10³).`,
+    sol: (p, c) => `μ<sub>Eds</sub> = ${f(Mof(p, c))} / (${f(p[bKey])} · ${f(c.d)}² · ${f(c.fcd)}·10³) = ${f(c.mu, 4)}`,
+    traps: [[(p, c) => Mof(p, c) / (p[bKey] * c.d * c.d * c.fcd), "Πρόσεξε τις μονάδες: η f<sub>cd</sub> σε kN/m² (× 10³)."],
+            [(p, c) => Mof(p, c) / (p[bKey] * p.h * p.h * c.fcd * 1000), "Χρησιμοποίησε το στατικό ύψος d, όχι το h."],
+            [(p, c) => Mof(p, c) / (p[bKey] * c.d * c.d * p.fck * 1000), "Χρησιμοποίησε την f<sub>cd</sub>, όχι την f<sub>ck</sub>."],
+            [(p, c) => Mof(p, c) / (p[bKey] * c.d * c.fcd * 1000), "Το d μπαίνει στο τετράγωνο."],
+            ...(bKey === "beff" ? [[(p, c) => Mof(p, c) / (p.bw * c.d * c.d * c.fcd * 1000), "Στη λειτουργία πλακοδοκού στον παρονομαστή μπαίνει το b<sub>eff</sub>, όχι το b<sub>w</sub>."]] : []),
+            ...(bKey === "bw" ? [[(p, c) => Mof(p, c) / (p.beff * c.d * c.d * c.fcd * 1000), "Η πλάκα είναι στην εφελκυόμενη πλευρά: η διατομή λειτουργεί ως ορθογωνική πλάτους b<sub>w</sub>."]] : []),
+            ...(mKey === "Ms" ? [[(p, c) => p.M / (p[bKey] * c.d * c.d * c.fcd * 1000), "Χρησιμοποίησε τη ροπή M<sub>Eds</sub> (ως προς τον εφελκυόμενο οπλισμό), όχι την M<sub>Ed</sub>."]] : [])] };
+}
+const S_OMEGA = { key: "omega", q: "Μηχανικό ποσοστό οπλισμού από τον πίνακα μ–ω", sym: "ω", unit: "–", dec: 4,
+  val: (p, c) => omegaOf(c.mu), rel: 0.004, abs: 0.0006,
+  hint: "Από τον πίνακα των ορθογωνικών διατομών (κάτω, «Πίνακες»), με γραμμική παρεμβολή μεταξύ των δύο γραμμών που περικλείουν το μ<sub>Eds</sub>.",
+  sol: (p, c) => { const m0 = Math.floor(c.mu * 100 + 1e-9) / 100, w0 = omegaOf(m0), w1 = omegaOf(m0 + 0.01);
+    return `μ = ${f(m0)} → ω = ${f(w0, 4)}, μ = ${f(m0 + 0.01)} → ω = ${f(w1, 4)}: ω = ${f(w0, 4)} + (${f(c.mu, 4)} − ${f(m0)}) / 0.01 · (${f(w1, 4)} − ${f(w0, 4)}) = ${f(c.omega, 4)}`; },
+  traps: [[(p, c) => c.mu, "Το ω δεν είναι ίσο με το μ· διάβασέ το από τον πίνακα μ–ω."]],
+  special: (v, p, c) => { const m0 = Math.floor(c.mu * 100 + 1e-9) / 100;
+    return (near(v, omegaOf(m0), 0, 0.0006) || near(v, omegaOf(m0 + 0.01), 0, 0.0006)) ? "Πήρες τιμή γραμμής του πίνακα χωρίς παρεμβολή. Κάνε γραμμική παρεμβολή." : null; } };
+// A_s = omega b d fcd/fyd + N/fyd
+function S_AS(bKey, bName, withN) {
+  const nTerm = (p) => withN ? p.N * 10 / FYD : 0;
+  return { key: "As", q: "Απαιτούμενος εφελκυόμενος οπλισμός", sym: "A<sub>s</sub>", unit: "cm²",
+    val: (p, c) => c.omega * p[bKey] * c.d * c.fcd / FYD * 1e4 + nTerm(p),
+    hint: `A<sub>s</sub> = ω · ${bName} · d · f<sub>cd</sub> / f<sub>yd</sub> + N<sub>Ed</sub> / f<sub>yd</sub>` +
+      (withN ? ", με το N<sub>Ed</sub> με το πρόσημό του (θλίψη αρνητική). Με b, d σε cm και f<sub>yd</sub> = 43.478 kN/cm² προκύπτει σε cm²." : ", με N<sub>Ed</sub> = 0. Με b, d σε cm προκύπτει απευθείας σε cm²."),
+    sol: (p, c) => `A<sub>s</sub> = ${f(c.omega, 4)} · ${cm(p[bKey])} · ${cm(c.d)} · ${f(c.fcd)} / ${f(FYD)}` +
+      (withN ? ` + ${sgn(p.N)} / 43.478` : "") + ` = ${f(c.As)} cm²`,
+    traps: [[(p, c) => c.omega * p[bKey] * c.d * c.fcd / FYD, "Το αποτέλεσμα είναι σε m²· μετάτρεψέ το σε cm² (× 10⁴)."],
+            [(p, c) => c.omega * p[bKey] * c.d * p.fck / 500 * 1e4 + nTerm(p), "Χρησιμοποίησε τις τιμές σχεδιασμού f<sub>cd</sub>, f<sub>yd</sub>."],
+            [(p, c) => c.omega * p[bKey] * p.h * c.fcd / FYD * 1e4 + nTerm(p), "Χρησιμοποίησε το d, όχι το h."],
+            ...(bKey === "beff" ? [[(p, c) => c.omega * p.bw * c.d * c.fcd / FYD * 1e4 + nTerm(p), "Και εδώ μπαίνει το b<sub>eff</sub>, όχι το b<sub>w</sub>."]] : []),
+            ...(withN ? [[(p, c) => c.omega * p[bKey] * c.d * c.fcd / FYD * 1e4, "Ξέχασες τον όρο N<sub>Ed</sub> / f<sub>yd</sub>."],
+                         [(p, c) => c.omega * p[bKey] * c.d * c.fcd / FYD * 1e4 - nTerm(p), "Ο όρος N<sub>Ed</sub> / f<sub>yd</sub> μπαίνει με το πρόσημο του N<sub>Ed</sub> (θλίψη αρνητική: μειώνει τον οπλισμό)."],
+                         [(p, c) => c.omega * p[bKey] * c.d * c.fcd / FYD * 1e4 + p.N / FYD, "Μονάδες στον όρο N<sub>Ed</sub> / f<sub>yd</sub>: kN / (kN/cm²), με f<sub>yd</sub> = 43.478 kN/cm²."]] : [])] };
+}
+const S_COMP = (lim) => ({ key: "comp", type: "choice", q: "Απαιτείται θλιβόμενος οπλισμός;",
+  options: [["no", "Όχι"], ["yes", "Ναι"]],
+  answer: (p, c) => c.mu > lim(p, c) ? "yes" : "no",
+  why: (p, c) => `μ<sub>Eds</sub> = ${f(c.mu, 4)} ${c.mu > lim(p, c) ? ">" : "≤"} μ<sub>lim</sub> = ${f(lim(p, c), 3)}, άρα ${c.mu > lim(p, c) ? "απαιτείται" : "δεν απαιτείται"} θλιβόμενος οπλισμός.`,
+  hint: "Σύγκρινε το μ<sub>Eds</sub> με το μ<sub>lim</sub>." });
+const S_SECTYPE = { key: "sec", type: "choice", q: "Πώς λειτουργεί η διατομή στη θέση αυτή;",
+  options: [["T", "Πλακοδοκός, πλάτος b<sub>eff</sub>"], ["R", "Ορθογωνική, πλάτος b<sub>w</sub>"]],
+  answer: p => p.M > 0 ? "T" : "R",
+  why: p => p.M > 0 ? "Η ροπή είναι θετική: θλίβεται το άνω πέλμα, όπου βρίσκεται η πλάκα, άρα λειτουργία πλακοδοκού με b<sub>eff</sub>."
+                    : "Η ροπή είναι αρνητική: θλίβεται το κάτω πέλμα (κορμός) και η πλάκα είναι στην εφελκυόμενη πλευρά, άρα ορθογωνική διατομή πλάτους b<sub>w</sub>.",
+  hint: "Ποια πλευρά θλίβεται; Η πλάκα συνεργάζεται μόνο όταν βρίσκεται στη θλιβόμενη πλευρά." };
+
+// =====================================================================================
+// Exercises
+// =====================================================================================
+const EX = {};
+
+// ---------- D1: simply supported beam (loads given) ----------
+EX.d1 = {
+  label: "Αμφιέρειστη δοκός", title: "Αμφιέρειστη δοκός: οπλισμός ανοίγματος", tables: ["muw", "rho", "rows", "areas"],
+  fallback: {L: 5.0, b: 0.30, h: 0.70, d1: 0.04, g1: 30, q: 20, fck: 20},
+  gen: r => ({ L: pick(r, range(4, 7, 0.5)), b: pick(r, [0.25, 0.30, 0.35]), h: pick(r, range(0.45, 0.70, 0.05)),
+    d1: pick(r, [0.04, 0.05]), g1: pick(r, [15, 20, 25, 30, 35]), q: pick(r, [10, 15, 20, 25]), fck: pick(r, [20, 25, 30]) }),
+  ok: (p, X) => X.mu >= 0.10 && X.mu <= 0.26 && p.L / p.h >= 7 && p.L / p.h <= 13 && p.b <= p.h / 1.6 && feasibleBars(p, X),
+  statement: p => `Δίνεται αμφιέρειστη δοκός ανοίγματος L = ${f(p.L)} m με ορθογωνική διατομή <b>${cm(p.b)}/${cm(p.h)}</b>.
+    Φέρει πρόσθετα μόνιμα φορτία g<sub>1</sub> = ${f(p.g1)} kN/m (χωρίς το ίδιο βάρος) και κινητά φορτία q = ${f(p.q)} kN/m.
+    Υλικά <b>${conc(p)}</b> και <b>B500C</b>, ΚΠΜ. Απόσταση του κέντρου βάρους του οπλισμού από την κάτω παρειά d<sub>1</sub> = ${cm(p.d1)} cm.`,
+  data: p => [["Άνοιγμα L", `${f(p.L)} m`], ["Διατομή b/h", `${cm(p.b)}/${cm(p.h)} cm`], ["d<sub>1</sub>", `${cm(p.d1)} cm`],
+    ["g<sub>1</sub> (χωρίς ΙΒ)", `${f(p.g1)} kN/m`], ["q", `${f(p.q)} kN/m`], ["Σκυρόδεμα", conc(p)], ["Χάλυβας", "B500C"], ["γ<sub>σκυρ</sub>", "25 kN/m³"]],
+  task: "Να υπολογιστεί ο καμπτικός οπλισμός στο μέσο του ανοίγματος και να επιλεγούν ράβδοι (μία διάμετρος, μία στρώση).",
+  figs: p => `<div class="beam">${svgBeam(p)}</div><div class="sec">${svgSection({b: p.b, h: p.h, d1: p.d1})}</div>`,
+  steps: [S_FCD, S_FYD,
+    { key: "gib", q: "Ίδιο βάρος της δοκού", sym: "g<sub>ΙΒ</sub>", unit: "kN/m",
+      val: p => 25 * p.b * p.h,
+      hint: "g<sub>ΙΒ</sub> = γ<sub>σκυρ</sub> · b · h, με γ<sub>σκυρ</sub> = 25 kN/m³ και διαστάσεις σε m.",
+      sol: (p, c) => `g<sub>ΙΒ</sub> = 25 · ${f(p.b)} · ${f(p.h)} = ${f(c.gib)} kN/m`,
+      traps: [[p => p.b * p.h, "Πολλαπλασίασε με το ειδικό βάρος γ<sub>σκυρ</sub> = 25 kN/m³."],
+              [p => 25 * p.b * (p.h - p.d1), "Το ίδιο βάρος υπολογίζεται με το ολικό ύψος h, όχι με το d."]] },
+    { key: "pd", q: "Φορτίο σχεδιασμού (ΟΚΑ)", sym: "p<sub>Δ</sub>", unit: "kN/m",
+      val: (p, c) => 1.35 * (p.g1 + c.gib) + 1.5 * p.q,
+      hint: "p<sub>Δ</sub> = 1.35 · (g<sub>1</sub> + g<sub>ΙΒ</sub>) + 1.50 · q.",
+      sol: (p, c) => `p<sub>Δ</sub> = 1.35 · (${f(p.g1)} + ${f(c.gib)}) + 1.50 · ${f(p.q)} = ${f(c.pd)} kN/m`,
+      traps: [[p => 1.35 * p.g1 + 1.5 * p.q, "Ξέχασες το ίδιο βάρος της δοκού στα μόνιμα φορτία."],
+              [(p, c) => p.g1 + c.gib + p.q, "Αυτό είναι το φορτίο χωρίς συντελεστές· η ΟΚΑ θέλει 1.35G + 1.50Q."],
+              [(p, c) => 1.35 * (p.g1 + c.gib + p.q), "Τα κινητά φορτία παίρνουν συντελεστή 1.50, όχι 1.35."],
+              [(p, c) => 1.5 * (p.g1 + c.gib + p.q), "Τα μόνιμα φορτία παίρνουν συντελεστή 1.35, όχι 1.50."]] },
+    { key: "M", q: "Μέγιστη ροπή (μέσο ανοίγματος)", sym: "M<sub>Ed</sub>", unit: "kNm",
+      val: (p, c) => c.pd * p.L * p.L / 8,
+      hint: "Αμφιέρειστη δοκός με ομοιόμορφο φορτίο: M<sub>max</sub> = p<sub>Δ</sub> · L² / 8.",
+      sol: (p, c) => `M<sub>Ed</sub> = ${f(c.pd)} · ${f(p.L)}² / 8 = ${f(c.M)} kNm`,
+      traps: [[(p, c) => c.pd * p.L * p.L / 10, "Η δοκός είναι αμφιέρειστη: pL²/8."],
+              [(p, c) => c.pd * p.L * p.L / 12, "Το pL²/12 αφορά αμφίπακτη δοκό· εδώ pL²/8."],
+              [(p, c) => c.pd * p.L / 8, "Το L μπαίνει στο τετράγωνο: pL²/8."],
+              [(p, c) => c.pd * p.L / 2, "Αυτή είναι η τέμνουσα στη στήριξη (pL/2), όχι η ροπή."]] },
+    S_D, S_MU("b", "M", "b"), S_COMP(() => MU_LIM), S_OMEGA, S_AS("b", "b", false),
+    { key: "Asmin", q: "Ελάχιστος οπλισμός (EC8, ΚΠΜ)", sym: "A<sub>s,min</sub>", unit: "cm²",
+      val: (p, c) => RHO_MIN[p.fck] / 1000 * p.b * c.d * 1e4,
+      hint: "A<sub>s,min</sub> = ρ<sub>min</sub> · b · d, με ρ<sub>min</sub> = 0.5 · f<sub>ctm</sub> / f<sub>yk</sub> από τον πίνακα των σημειώσεων.",
+      sol: (p, c) => `ρ<sub>min</sub> = 0.5 · ${f(FCTM[p.fck], 1)} / 500 = ${f(RHO_MIN[p.fck])}‰ ⇒ A<sub>s,min</sub> = ${f(RHO_MIN[p.fck] / 1000, 4)} · ${cm(p.b)} · ${cm(c.d)} = ${f(c.Asmin)} cm²`,
+      traps: [[p => RHO_MIN[p.fck] / 1000 * p.b * p.h * 1e4, "Ο ελάχιστος οπλισμός αναφέρεται στο b · d, όχι στο b · h."],
+              [(p, c) => RHO_MIN[p.fck] * p.b * c.d * 1e4, "Το ρ<sub>min</sub> δίνεται σε ‰: διαίρεσε με 1000."]] },
+    { key: "bars", type: "pick", q: "Επιλογή ράβδων (μία στρώση, μία διάμετρος)",
+      fields: [{ id: "n", label: "n =", width: "4em" }, { id: "d", kind: "select", label: "Ø", options: DIAMS, unit: "mm" }],
+      judge: v => judgeBeamBars(v.n, +v.d), solution: () => barsSolution(),
+      hint: "Δεκτό όταν A<sub>s,prov</sub> ≥ 0.95 · A<sub>s</sub> και A<sub>s,prov</sub> ≥ A<sub>s,min</sub>· ο αριθμός ράβδων δεν ξεπερνά όσες χωρούν σε μία στρώση για το πλάτος b (πίνακας κάτω)." }],
+};
+
+// ---------- D2: rectangular section, M + N ----------
+EX.d2 = {
+  label: "Κάμψη με αξονικό", title: "Ορθογωνική διατομή με ροπή και αξονική δύναμη", tables: ["muw"],
+  fallback: {b: 0.25, h: 0.70, d1: 0.04, fck: 20, M: 250, N: -100},
+  gen: r => ({ b: pick(r, [0.25, 0.30]), h: pick(r, range(0.50, 0.70, 0.05)), d1: pick(r, [0.04, 0.05]), fck: pick(r, [20, 25, 30]),
+    M: pick(r, range(120, 360, 10)), N: pick(r, [-1, 1]) * pick(r, [50, 80, 100, 120, 150, 200]) }),
+  ok: (p, X) => X.mu >= 0.10 && X.mu <= 0.27 && (p.N > 0 ? p.M / p.N > X.ys1 : Math.abs(p.N) / (p.b * p.h * fcdOf(p.fck) * 1000) < 0.10) && X.As > 0,
+  statement: p => `Σε ορθογωνική δοκό διατομής <b>${cm(p.b)}/${cm(p.h)}</b> ασκούνται στην ΟΚΑ ροπή M<sub>Ed</sub> = ${f(p.M)} kNm
+    (εφελκυσμός στην κάτω ίνα) και ${p.N < 0 ? "θλιπτική" : "εφελκυστική"} αξονική δύναμη N<sub>Ed</sub> = ${f(p.N)} kN
+    στο κέντρο βάρους της διατομής. Υλικά <b>${conc(p)}</b>, <b>B500C</b>, d<sub>1</sub> = ${cm(p.d1)} cm.`,
+  data: p => [["Διατομή b/h", `${cm(p.b)}/${cm(p.h)} cm`], ["d<sub>1</sub>", `${cm(p.d1)} cm`], ["M<sub>Ed</sub>", `${f(p.M)} kNm`],
+    ["N<sub>Ed</sub>", `${f(p.N)} kN`], ["Σκυρόδεμα", conc(p)], ["Χάλυβας", "B500C"]],
+  task: "Να ελεγχθεί ότι πρόκειται για προέχουσα κάμψη και να υπολογιστεί ο απαιτούμενος εφελκυόμενος οπλισμός.",
+  figs: p => `<div class="sec">${svgSection({b: p.b, h: p.h, d1: p.d1, M: p.M, N: p.N, cg: true})}</div>`,
+  steps: [S_FCD, S_D,
+    { key: "ys1", q: "Απόσταση κέντρου βάρους διατομής – εφελκυόμενου οπλισμού", sym: "y<sub>s1</sub>", unit: "m", abs: 0.0015,
+      val: p => p.h / 2 - p.d1,
+      hint: "Σε ορθογωνική διατομή το κέντρο βάρους είναι στο μέσο του ύψους: y<sub>s1</sub> = h/2 − d<sub>1</sub>.",
+      sol: (p, c) => `y<sub>s1</sub> = ${f(p.h)}/2 − ${f(p.d1)} = ${f(c.ys1, 3)} m`,
+      traps: [[p => p.h / 2, "Το y<sub>s1</sub> μετριέται έως τον οπλισμό, όχι έως την ίνα: h/2 − d<sub>1</sub>."],
+              [p => p.h - p.d1, "Αυτό είναι το d· το y<sub>s1</sub> μετριέται από το κέντρο βάρους: h/2 − d<sub>1</sub>."]] },
+    { key: "chk", q: "Έλεγχος περίπτωσης καταπόνησης", unit: "–", dec: 3,
+      symf: p => p.N < 0 ? "ν<sub>Ed</sub>" : "e",
+      unitf: p => p.N < 0 ? "–" : "m",
+      val: (p, c) => p.N < 0 ? p.N / (p.b * p.h * c.fcd * 1000) : p.M / p.N,
+      hintf: p => p.N < 0 ? "Θλίψη: ν<sub>Ed</sub> = N<sub>Ed</sub> / (b · h · f<sub>cd</sub>), με το πρόσημό του. Για |ν<sub>Ed</sub>| < 0.10 η διατομή είναι σε προέχουσα κάμψη."
+                          : "Εφελκυσμός: e = M<sub>Ed</sub> / N<sub>Ed</sub>. Για e > y<sub>s1</sub> η διατομή είναι σε προέχουσα κάμψη.",
+      sol: (p, c) => p.N < 0 ? `ν<sub>Ed</sub> = ${f(p.N)} / (${f(p.b)} · ${f(p.h)} · ${f(c.fcd)}·10³) = ${f(c.chk, 3)}, |ν<sub>Ed</sub>| < 0.10`
+                             : `e = ${f(p.M)} / ${f(p.N)} = ${f(c.chk, 3)} m > y<sub>s1</sub> = ${f(c.ys1, 3)} m`,
+      alt: (p, c) => p.N < 0 ? [Math.abs(p.N / (p.b * p.h * c.fcd * 1000))] : [], altMsg: "Η θλίψη είναι αρνητική.",
+      traps: [[(p, c) => p.N / (p.b * (p.h - p.d1) * c.fcd * 1000), "Το ν<sub>Ed</sub> αναφέρεται σε όλη τη διατομή: b · h, όχι b · d."],
+              [(p, c) => p.N / (p.b * p.h * c.fcd), "Πρόσεξε τις μονάδες: η f<sub>cd</sub> σε kN/m² (× 10³)."]] },
+    { key: "bend", type: "choice", q: "Είναι προέχουσα κάμψη;", options: [["yes", "Ναι"], ["no", "Όχι"]],
+      answer: () => "yes",
+      why: (p, c) => p.N < 0 ? `|ν<sub>Ed</sub>| = ${f(Math.abs(c.chk), 3)} < 0.10, άρα προέχουσα κάμψη.` : `e = ${f(c.chk, 3)} m > y<sub>s1</sub> = ${f(c.ys1, 3)} m, άρα προέχουσα κάμψη.`,
+      hint: "Θλίψη: |ν<sub>Ed</sub>| < 0.10. Εφελκυσμός: e > y<sub>s1</sub>." },
+    { key: "Ms", q: "Ροπή σχεδιασμού ως προς τον εφελκυόμενο οπλισμό", sym: "M<sub>Eds</sub>", unit: "kNm",
+      val: (p, c) => p.M - p.N * c.ys1,
+      hint: "M<sub>Eds</sub> = M<sub>Ed</sub> − N<sub>Ed</sub> · y<sub>s1</sub>, με το N<sub>Ed</sub> με το πρόσημό του (θλίψη αρνητική).",
+      sol: (p, c) => `M<sub>Eds</sub> = ${f(p.M)} − ${sgn(p.N)} · ${f(c.ys1, 3)} = ${f(c.Ms)} kNm`,
+      traps: [[(p, c) => p.M + p.N * c.ys1, "Λάθος πρόσημο: M<sub>Eds</sub> = M<sub>Ed</sub> − N<sub>Ed</sub> · y<sub>s1</sub>, με θλίψη αρνητική. Η θλίψη αυξάνει τη M<sub>Eds</sub>, ο εφελκυσμός τη μειώνει."],
+              [p => p.M, "Η αξονική δύναμη μεταφέρεται στη στάθμη του οπλισμού: M<sub>Eds</sub> = M<sub>Ed</sub> − N<sub>Ed</sub> · y<sub>s1</sub>."],
+              [p => p.M - p.N * p.h / 2, "Ο μοχλοβραχίονας είναι το y<sub>s1</sub> = h/2 − d<sub>1</sub>, όχι το h/2."]] },
+    S_MU("b", "Ms", "b"), S_OMEGA, S_AS("b", "b", true)],
+};
+
+// ---------- D3: compression reinforcement ----------
+EX.d3 = {
+  label: "Θλιβόμενος οπλισμός", title: "Ορθογωνική διατομή με θλιβόμενο οπλισμό", tables: ["muw", "muw12"],
+  fallback: {b: 0.30, h: 0.50, d1: 0.06, fck: 20, M: 300},
+  gen: r => ({ b: pick(r, [0.25, 0.30]), h: pick(r, range(0.40, 0.60, 0.05)), d1: pick(r, [0.04, 0.05, 0.06]),
+    fck: pick(r, [20, 25]), M: pick(r, range(150, 450, 10)) }),
+  ok: (p, X) => X.mu >= 0.32 && X.mu <= 0.56 && X.r >= 0.05 && X.r <= 0.17,
+  statement: p => `Σε ορθογωνική δοκό διατομής <b>${cm(p.b)}/${cm(p.h)}</b> ασκείται στην ΟΚΑ θετική ροπή M<sub>Ed</sub> = ${f(p.M)} kNm
+    χωρίς αξονική δύναμη. Υλικά <b>${conc(p)}</b>, <b>B500C</b>, d<sub>1</sub> = d<sub>2</sub> = ${cm(p.d1)} cm.`,
+  data: p => [["Διατομή b/h", `${cm(p.b)}/${cm(p.h)} cm`], ["d<sub>1</sub> = d<sub>2</sub>", `${cm(p.d1)} cm`],
+    ["M<sub>Ed</sub>", `${f(p.M)} kNm`], ["N<sub>Ed</sub>", "0"], ["Σκυρόδεμα", conc(p)], ["Χάλυβας", "B500C"]],
+  task: "Να υπολογιστεί ο απαιτούμενος οπλισμός (εφελκυόμενος και, αν χρειάζεται, θλιβόμενος).",
+  figs: p => `<div class="sec">${svgSection({b: p.b, h: p.h, d1: p.d1, d2: p.d1, comp: true})}</div>`,
+  steps: [S_FCD, S_D,
+    { ...S_MU("b", "M", "b"), val: (p, c) => p.M / (p.b * c.d * c.d * c.fcd * 1000) },
+    S_COMP(() => MU_LIM),
+    { key: "r", q: "Λόγος d<sub>2</sub>/d", sym: "d<sub>2</sub>/d", unit: "–", dec: 3, abs: 0.002,
+      val: (p, c) => p.d1 / c.d,
+      hint: "Ο λόγος d<sub>2</sub>/d επιλέγει τη στήλη του πίνακα. Για d<sub>2</sub>/d ≤ 0.17 διαρρέει και ο θλιβόμενος οπλισμός.",
+      sol: (p, c) => `d<sub>2</sub>/d = ${f(p.d1)} / ${f(c.d)} = ${f(c.r, 3)} ≤ 0.17`,
+      traps: [[p => p.d1 / p.h, "Ο λόγος είναι d<sub>2</sub>/d, όχι d<sub>2</sub>/h."]] },
+    { key: "w1", q: "ω<sub>1</sub> από τον πίνακα με θλιβόμενο οπλισμό", sym: "ω<sub>1</sub>", unit: "–", dec: 4, rel: 0.004, abs: 0.002,
+      val: (p, c) => omega12(c.mu, c.r)[0],
+      hint: "Πίνακας ω<sub>1</sub>, ω<sub>2</sub>: γραμμική παρεμβολή ως προς μ<sub>Eds</sub> (γραμμές ανά 0.02) και ως προς d<sub>2</sub>/d (στήλες 0.05, 0.10, 0.15, 0.17).",
+      sol: (p, c) => `ω<sub>1</sub>(μ = ${f(c.mu, 4)}, d<sub>2</sub>/d = ${f(c.r, 3)}) = ${f(c.w1, 4)}` + interpNote12(c),
+      traps: [[(p, c) => omegaOf(Math.min(c.mu, 0.37)), "Για μ<sub>Eds</sub> > μ<sub>lim</sub> χρησιμοποιείται ο πίνακας με θλιβόμενο οπλισμό (ω<sub>1</sub>, ω<sub>2</sub>)."],
+              [(p, c) => omega12(c.mu, c.r)[1], "Αυτό είναι το ω<sub>2</sub> (θλιβόμενος)· το ω<sub>1</sub> είναι το μεγαλύτερο."]],
+      special: (v, p, c) => D2D.some(rr => near(v, omega12(c.mu, rr)[0], 0, 0.0015)) && !near(v, omega12(c.mu, c.r)[0], 0, 0.002)
+        ? "Πήρες τιμή μιας στήλης χωρίς παρεμβολή ως προς d<sub>2</sub>/d." : null },
+    { key: "w2", q: "ω<sub>2</sub> από τον ίδιο πίνακα", sym: "ω<sub>2</sub>", unit: "–", dec: 4, rel: 0.01, abs: 0.002,
+      val: (p, c) => omega12(c.mu, c.r)[1],
+      hint: "Ίδια γραμμή και στήλη με το ω<sub>1</sub>.",
+      sol: (p, c) => `ω<sub>2</sub>(μ = ${f(c.mu, 4)}, d<sub>2</sub>/d = ${f(c.r, 3)}) = ${f(c.w2, 4)}`,
+      traps: [[(p, c) => omega12(c.mu, c.r)[0], "Αυτό είναι το ω<sub>1</sub>."]] },
+    { key: "As1", q: "Εφελκυόμενος οπλισμός", sym: "A<sub>s1</sub>", unit: "cm²",
+      val: (p, c) => c.w1 * p.b * c.d * c.fcd / FYD * 1e4,
+      hint: "A<sub>s1</sub> = ω<sub>1</sub> · b · d · f<sub>cd</sub> / f<sub>yd</sub> + N<sub>Ed</sub> / f<sub>yd</sub> (εδώ N<sub>Ed</sub> = 0).",
+      sol: (p, c) => `A<sub>s1</sub> = ${f(c.w1, 4)} · ${cm(p.b)} · ${cm(c.d)} · ${f(c.fcd)} / ${f(FYD)} = ${f(c.As1)} cm²`,
+      traps: [[(p, c) => c.w1 * p.b * c.d * c.fcd / FYD, "Μετάτρεψε σε cm² (× 10⁴)."], [(p, c) => c.w1 * p.b * p.h * c.fcd / FYD * 1e4, "Χρησιμοποίησε το d, όχι το h."]] },
+    { key: "As2", q: "Θλιβόμενος οπλισμός", sym: "A<sub>s2</sub>", unit: "cm²",
+      val: (p, c) => c.w2 * p.b * c.d * c.fcd / FYD * 1e4,
+      hint: "A<sub>s2</sub> = ω<sub>2</sub> · b · d · f<sub>cd</sub> / f<sub>yd</sub>.",
+      sol: (p, c) => `A<sub>s2</sub> = ${f(c.w2, 4)} · ${cm(p.b)} · ${cm(c.d)} · ${f(c.fcd)} / ${f(FYD)} = ${f(c.As2)} cm²`,
+      traps: [[(p, c) => c.w2 * p.b * c.d * c.fcd / FYD, "Μετάτρεψε σε cm² (× 10⁴)."]] }],
+};
+function interpNote12(c) {
+  const i = rowsAround(MU12, c.mu), j = rowsAround(D2D, c.r);
+  if (i < 1 || j < 1) return "";
+  return ` (γραμμές μ = ${f(MU12[i-1])}–${f(MU12[i])}, στήλες d<sub>2</sub>/d = ${f(D2D[j-1])}–${f(D2D[j])}· ω<sub>2</sub> = ${f(c.w2, 4)})`;
+}
+
+// ---------- T-beam shared generator ----------
+function genT(r, sign) {
+  const bw = pick(r, [0.25, 0.30]), ratio = pick(r, [3, 5]);
+  return { bw, beff: Math.round(bw * ratio * 100) / 100, ratio, h: pick(r, range(0.45, 0.70, 0.05)), hf: pick(r, [0.15, 0.18, 0.20]),
+    d1: 0.05, fck: pick(r, [20, 25, 30]), M: sign * pick(r, range(100, 600, 10)) };
+}
+const tData = p => [["b<sub>w</sub> / h", `${cm(p.bw)}/${cm(p.h)} cm`], ["b<sub>eff</sub>", `${f(p.beff)} m`], ["h<sub>f</sub>", `${cm(p.hf)} cm`],
+  ["d<sub>1</sub>", `${cm(p.d1)} cm`], ["M<sub>Ed</sub>", `${f(p.M)} kNm`], ...(p.N ? [["N<sub>Ed</sub>", `${f(p.N)} kN`]] : []), ["Σκυρόδεμα", conc(p)], ["Χάλυβας", "B500C"]];
+const S_HFD = { key: "hfd", q: "Λόγος h<sub>f</sub>/d", sym: "h<sub>f</sub>/d", unit: "–", dec: 3, abs: 0.002,
+  val: (p, c) => p.hf / c.d,
+  hint: "Οι πίνακες πλακοδοκών έχουν στήλες ανά h<sub>f</sub>/d και b<sub>eff</sub>/b<sub>w</sub>.",
+  sol: (p, c) => `h<sub>f</sub>/d = ${f(p.hf)} / ${f(c.d)} = ${f(c.hfd, 3)}, b<sub>eff</sub>/b<sub>w</sub> = ${f(p.beff)} / ${f(p.bw)} = ${p.ratio}`,
+  traps: [[p => p.hf / p.h, "Ο λόγος είναι h<sub>f</sub>/d, όχι h<sub>f</sub>/h."]] };
+const S_OMEGA_T = { key: "omega", q: "Μηχανικό ποσοστό ω από τον πίνακα πλακοδοκών", sym: "ω", unit: "–", dec: 4, rel: 0.006, abs: 0.002,
+  val: (p, c) => omegaT(c.mu, c.hfd, p.ratio),
+  hint: "Πίνακας πλακοδοκών (h<sub>f</sub>/d = 0.20–0.40), στήλη b<sub>eff</sub>/b<sub>w</sub> της δοκού, γραμμική παρεμβολή ως προς μ<sub>Eds</sub> και h<sub>f</sub>/d.",
+  sol: (p, c) => `ω(μ = ${f(c.mu, 4)}, h<sub>f</sub>/d = ${f(c.hfd, 3)}, b<sub>eff</sub>/b<sub>w</sub> = ${p.ratio}) = ${f(c.omega, 4)}`,
+  traps: [[(p, c) => c.mu, "Το ω δεν είναι ίσο με το μ· διάβασέ το από τον πίνακα."]] };
+
+// ---------- D4: T-beam, positive moment ----------
+EX.d4 = {
+  label: "Πλακοδοκός, άνοιγμα", title: "Πλακοδοκός: οπλισμός ανοίγματος", tables: ["tbeam", "rows", "areas"],
+  fallback: {bw: 0.25, beff: 1.25, ratio: 5, h: 0.60, hf: 0.20, d1: 0.05, fck: 25, M: 400},
+  gen: r => genT(r, 1),
+  ok: (p, X) => X.hfd >= 0.20 && X.hfd <= 0.40 && X.mu >= 0.04 && Number.isFinite(X.omega) && X.mu < X.mulim && X.As / (p.bw * (p.h - p.d1) * 1e4) < 0.02,
+  statement: p => `Δοκός με διατομή πλακοδοκού: κορμός <b>${cm(p.bw)}/${cm(p.h)}</b>, πλάκα πάχους h<sub>f</sub> = ${cm(p.hf)} cm στο άνω πέλμα,
+    συνεργαζόμενο πλάτος b<sub>eff</sub> = ${f(p.beff)} m. Στο μέσο του ανοίγματος ασκείται στην ΟΚΑ ροπή M<sub>Ed</sub> = ${f(p.M)} kNm
+    (εφελκυσμός κάτω) χωρίς αξονική δύναμη. Υλικά <b>${conc(p)}</b>, <b>B500C</b>, d<sub>1</sub> = ${cm(p.d1)} cm.`,
+  data: tData,
+  task: "Να υπολογιστεί ο απαιτούμενος εφελκυόμενος οπλισμός στο άνοιγμα.",
+  figs: p => `<div class="sec">${svgSection({b: p.bw, h: p.h, d1: p.d1, beff: p.beff, hf: p.hf, M: p.M})}</div>`,
+  steps: [S_FCD, S_D, S_SECTYPE, S_MU("beff", "M", "b<sub>eff</sub>"), S_HFD,
+    { key: "mulim", q: "Οριακή τιμή μ<sub>lim</sub> για την πλακοδοκό", sym: "μ<sub>lim</sub>", unit: "–", dec: 3, abs: 0.002,
+      val: (p, c) => limT(c.hfd, p.ratio, 0),
+      hint: "Από την προτελευταία γραμμή του πίνακα πλακοδοκών, για το b<sub>eff</sub>/b<sub>w</sub> της δοκού, με παρεμβολή ως προς h<sub>f</sub>/d. Το 0.296 ισχύει μόνο για ορθογωνική διατομή.",
+      sol: (p, c) => `μ<sub>lim</sub>(h<sub>f</sub>/d = ${f(c.hfd, 3)}, b<sub>eff</sub>/b<sub>w</sub> = ${p.ratio}) = ${f(c.mulim, 3)} > μ<sub>Eds</sub> = ${f(c.mu, 4)}: χωρίς θλιβόμενο οπλισμό`,
+      traps: [[() => MU_LIM, "Το μ<sub>lim</sub> = 0.296 ισχύει για ορθογωνική διατομή· στην πλακοδοκό διαβάζεται από τον πίνακα (γραμμή μ<sub>lim</sub>)."]] },
+    S_OMEGA_T, S_AS("beff", "b<sub>eff</sub>", false)],
+};
+
+// ---------- D5: T-beam, negative moment at support (critical region) ----------
+EX.d5 = {
+  label: "Πλακοδοκός, στήριξη", title: "Πλακοδοκός: οπλισμός στήριξης και ρ<sub>max</sub>", tables: ["muw", "rho"],
+  fallback: {bw: 0.25, beff: 1.25, ratio: 5, h: 0.60, hf: 0.20, d1: 0.05, fck: 25, M: -180},
+  gen: r => { const p = genT(r, -1); p.M = -pick(r, range(80, 300, 10)); return p; },
+  ok: (p, X) => X.mu >= 0.12 && X.mu <= 0.27,
+  statement: p => `Δοκός με διατομή πλακοδοκού (κορμός <b>${cm(p.bw)}/${cm(p.h)}</b>, πλάκα h<sub>f</sub> = ${cm(p.hf)} cm στο άνω πέλμα,
+    b<sub>eff</sub> = ${f(p.beff)} m). Στην παρειά μιας ενδιάμεσης στήριξης ασκείται στην ΟΚΑ ροπή M<sub>Ed</sub> = ${f(p.M)} kNm
+    χωρίς αξονική δύναμη. Η στήριξη είναι κρίσιμη περιοχή (ΚΠΜ). Υλικά <b>${conc(p)}</b>, <b>B500C</b>, d<sub>1</sub> = ${cm(p.d1)} cm.`,
+  data: tData,
+  task: "Να υπολογιστεί ο εφελκυόμενος οπλισμός της στήριξης και να ελεγχθεί αν επαρκεί η διατομή ως προς το μέγιστο ποσοστό οπλισμού.",
+  figs: p => `<div class="sec">${svgSection({b: p.bw, h: p.h, d1: p.d1, beff: p.beff, hf: p.hf, M: p.M, top: true})}</div>`,
+  steps: [S_FCD, S_D, S_SECTYPE,
+    { ...S_MU("bw", "M", "b<sub>w</sub>"), val: (p, c) => Math.abs(p.M) / (p.bw * c.d * c.d * c.fcd * 1000),
+      sol: (p, c) => `μ<sub>Eds</sub> = ${f(Math.abs(p.M))} / (${f(p.bw)} · ${f(c.d)}² · ${f(c.fcd)}·10³) = ${f(c.mu, 4)}`,
+      traps: [[(p, c) => Math.abs(p.M) / (p.beff * c.d * c.d * c.fcd * 1000), "Η πλάκα είναι στην εφελκυόμενη πλευρά: η διατομή λειτουργεί ως ορθογωνική πλάτους b<sub>w</sub>."],
+              [(p, c) => Math.abs(p.M) / (p.bw * c.d * c.d * c.fcd), "Πρόσεξε τις μονάδες: η f<sub>cd</sub> σε kN/m² (× 10³)."],
+              [(p, c) => Math.abs(p.M) / (p.bw * p.h * p.h * c.fcd * 1000), "Χρησιμοποίησε το d, όχι το h."]] },
+    S_OMEGA,
+    { ...S_AS("bw", "b<sub>w</sub>", false),
+      traps: [[(p, c) => c.omega * p.beff * c.d * c.fcd / FYD * 1e4, "Ορθογωνική διατομή πλάτους b<sub>w</sub>, όχι b<sub>eff</sub>."],
+              [(p, c) => c.omega * p.bw * c.d * c.fcd / FYD, "Μετάτρεψε σε cm² (× 10⁴)."]] },
+    { key: "Asmax", q: "Μέγιστος οπλισμός κρίσιμης περιοχής (EC8, ΚΠΜ)", sym: "A<sub>s,max</sub>", unit: "cm²",
+      val: (p, c) => RHO_MAX[p.fck] / 1000 * p.bw * c.d * 1e4,
+      hint: "A<sub>s,max</sub><sup>κρισ</sup> = ρ<sub>max</sub> · b · d, με ρ<sub>max</sub> από τον πίνακα των σημειώσεων (ΚΠΜ). Το b είναι το πλάτος του θλιβόμενου πέλματος, εδώ b<sub>w</sub>.",
+      sol: (p, c) => `ρ<sub>max</sub> = ${f(RHO_MAX[p.fck])}‰ ⇒ A<sub>s,max</sub> = ${f(RHO_MAX[p.fck] / 1000, 5)} · ${cm(p.bw)} · ${cm(c.d)} = ${f(c.Asmax)} cm²`,
+      traps: [[(p, c) => 0.04 * p.bw * c.d * 1e4, "Το 40‰ είναι το γενικό όριο· στις κρίσιμες περιοχές ισχύει το ρ<sub>max</sub> του EC8."],
+              [(p, c) => RHO_MAX[p.fck] / 1000 * p.beff * c.d * 1e4, "Θλιβόμενο πέλμα είναι ο κορμός: b = b<sub>w</sub>."]] },
+    { key: "okmax", type: "choice", q: "Επαρκεί η διατομή;", options: [["yes", "Ναι, A<sub>s</sub> ≤ A<sub>s,max</sub>"], ["no", "Όχι, αλλαγή διατομής"]],
+      answer: (p, c) => c.As <= c.Asmax ? "yes" : "no",
+      why: (p, c) => c.As <= c.Asmax ? `A<sub>s</sub> = ${f(c.As)} ≤ A<sub>s,max</sub> = ${f(c.Asmax)} cm²: η διατομή επαρκεί.`
+                                     : `A<sub>s</sub> = ${f(c.As)} > A<sub>s,max</sub> = ${f(c.Asmax)} cm²: απαιτείται αλλαγή διατομής (π.χ. μεγαλύτερο ύψος).`,
+      hint: "Σύγκρινε το A<sub>s</sub> με το A<sub>s,max</sub> της κρίσιμης περιοχής." }],
+};
+
+// ---------- D6: T-beam with axial compression ----------
+EX.d6 = {
+  label: "Πλακοδοκός με αξονικό", title: "Πλακοδοκός με θλιπτική αξονική δύναμη", tables: ["tbeam"],
+  fallback: {bw: 0.25, beff: 1.25, ratio: 5, h: 0.60, hf: 0.20, d1: 0.05, fck: 25, M: 352.44, N: -200},
+  gen: r => { const p = genT(r, 1); p.N = -pick(r, [100, 150, 200, 250, 300]); return p; },
+  ok: (p, X) => X.hfd >= 0.20 && X.hfd <= 0.40 && X.mu >= 0.04 && Number.isFinite(X.omega) && X.As > 0
+    && Math.abs(p.N) / ((p.beff * p.hf + p.bw * (p.h - p.hf)) * fcdOf(p.fck) * 1000) < 0.10,
+  statement: p => `Δοκός με διατομή πλακοδοκού (κορμός <b>${cm(p.bw)}/${cm(p.h)}</b>, πλάκα h<sub>f</sub> = ${cm(p.hf)} cm στο άνω πέλμα,
+    b<sub>eff</sub> = ${f(p.beff)} m). Στο άνοιγμα ασκούνται στην ΟΚΑ ροπή M<sub>Ed</sub> = ${f(p.M)} kNm (εφελκυσμός κάτω) και
+    θλιπτική αξονική δύναμη N<sub>Ed</sub> = ${f(p.N)} kN στο κέντρο βάρους της διατομής. Υλικά <b>${conc(p)}</b>, <b>B500C</b>,
+    d<sub>1</sub> = ${cm(p.d1)} cm.`,
+  data: tData,
+  task: "Να υπολογιστεί ο απαιτούμενος εφελκυόμενος οπλισμός (προέχουσα κάμψη).",
+  figs: p => `<div class="sec">${svgSection({b: p.bw, h: p.h, d1: p.d1, beff: p.beff, hf: p.hf, M: p.M, N: p.N, cg: true})}</div>`,
+  steps: [S_FCD, S_D,
+    { key: "e0", q: "Θέση του κέντρου βάρους από την άνω ίνα", sym: "e<sub>0</sub>", unit: "m", dec: 3, abs: 0.002,
+      val: p => p.h / 2 * p.bw * (p.h - p.hf) / (p.beff * p.hf + p.bw * (p.h - p.hf)) + p.hf / 2,
+      hint: "e<sub>0</sub> = (h/2) · b<sub>w</sub>(h − h<sub>f</sub>) / [b<sub>eff</sub> h<sub>f</sub> + b<sub>w</sub>(h − h<sub>f</sub>)] + h<sub>f</sub>/2, ή με στατικές ροπές των επιμέρους ορθογωνίων.",
+      sol: (p, c) => `e<sub>0</sub> = ${f(p.h)}/2 · ${f(p.bw)}·(${f(p.h)} − ${f(p.hf)}) / [${f(p.beff)}·${f(p.hf)} + ${f(p.bw)}·(${f(p.h)} − ${f(p.hf)})] + ${f(p.hf)}/2 = ${f(c.e0, 3)} m`,
+      traps: [[p => p.h / 2, "Σε πλακοδοκό το κέντρο βάρους δεν είναι στο μέσο του ύψους· είναι πιο κοντά στην πλάκα."],
+              [p => (p.beff * p.hf * p.hf / 2 + p.bw * (p.h - p.hf) * (p.hf + (p.h - p.hf) / 2)) / (p.beff * p.hf + p.bw * p.h), "Το εμβαδόν του κορμού κάτω από την πλάκα είναι b<sub>w</sub>(h − h<sub>f</sub>)."]] },
+    { key: "ys1", q: "Απόσταση κέντρου βάρους – εφελκυόμενου οπλισμού", sym: "y<sub>s1</sub>", unit: "m", dec: 3, abs: 0.002,
+      val: (p, c) => p.h - c.e0 - p.d1,
+      hint: "e<sub>0</sub> + y<sub>s1</sub> + d<sub>1</sub> = h.",
+      sol: (p, c) => `y<sub>s1</sub> = ${f(p.h)} − ${f(c.e0, 3)} − ${f(p.d1)} = ${f(c.ys1, 3)} m`,
+      traps: [[p => p.h / 2 - p.d1, "Το h/2 − d<sub>1</sub> ισχύει για ορθογωνική διατομή· εδώ y<sub>s1</sub> = h − e<sub>0</sub> − d<sub>1</sub>."]] },
+    { key: "Ms", q: "Ροπή σχεδιασμού ως προς τον εφελκυόμενο οπλισμό", sym: "M<sub>Eds</sub>", unit: "kNm",
+      val: (p, c) => p.M - p.N * c.ys1,
+      hint: "M<sub>Eds</sub> = M<sub>Ed</sub> − N<sub>Ed</sub> · y<sub>s1</sub>, θλίψη αρνητική.",
+      sol: (p, c) => `M<sub>Eds</sub> = ${f(p.M)} − ${sgn(p.N)} · ${f(c.ys1, 3)} = ${f(c.Ms)} kNm`,
+      traps: [[(p, c) => p.M + p.N * c.ys1, "Λάθος πρόσημο: η θλίψη αυξάνει τη M<sub>Eds</sub>."], [p => p.M, "Ξέχασες τον όρο N<sub>Ed</sub> · y<sub>s1</sub>."]] },
+    S_MU("beff", "Ms", "b<sub>eff</sub>"), S_HFD, S_OMEGA_T, S_AS("beff", "b<sub>eff</sub>", true)],
+};
+
+// =====================================================================================
+// Engine (same block in beams.html, slabs.html and shear.html; change all together)
+// Step types: numeric (default), "choice" (radio), "pick" (several fields judged together).
+// =====================================================================================
+function exactCtx(ex, p) {
+  const c = {};
+  for (const st of ex.steps) if (!st.type) c[st.key] = st.val(p, c);
+  return c;
+}
+function generate(ex, code) {
+  const r = rng(code * 2654435761 + ex.salt);
+  for (let k = 0; k < 2000; k++) { const p = ex.gen(r); if (ex.ok(p, exactCtx(ex, p))) return p; }
+  return ex.fallback;
+}
+
+let EXID = PAGE.first, EXO, P, X, CODE = 101;
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const skey = () => `${PAGE.prefix}-${EXID}-${CODE}`;
+const symOf = st => st.symf ? st.symf(P) : st.sym;
+const unitOf = st => st.unitf ? st.unitf(P) : st.unit;
+const hintOf = st => st.hintf ? st.hintf(P) : st.hint;
+const exNo = id => id.slice(1);
+
+function ctxFromInputs() {
+  const c = {};
+  for (const st of EXO.steps) {
+    if (st.type) continue;
+    const v = parse($("in-" + st.key).value);
+    c[st.key] = Number.isFinite(v) ? v : st.val(P, c);
+  }
+  return c;
+}
+
+function renderNav() {
+  $("exNav").innerHTML = Object.entries(EX).map(([id, e]) =>
+    `<a href="#${id}"${id === EXID ? ' aria-current="page"' : ""}><b>${PAGE.letter}${exNo(id)}</b>${e.label}</a>`).join("");
+}
+
+function render() {
+  EXO = EX[EXID];
+  P = generate(EXO, CODE);
+  X = exactCtx(EXO, P);
+  renderNav();
+  $("eyebrow").textContent = `${PAGE.eyebrow} ${PAGE.letter}${exNo(EXID)}`;
+  $("exTitle").innerHTML = EXO.title;
+  document.title = `${PAGE.letter}${exNo(EXID)} · ${PAGE.docTitle}`;
+  $("code").value = CODE;
+  $("stText").innerHTML = EXO.statement(P);
+  $("dataList").innerHTML = EXO.data(P).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("figs").innerHTML = EXO.figs(P);
+  $("figs").hidden = !$("figs").innerHTML;
+  $("task").innerHTML = EXO.task + " " + PAGE.rounding;
+  const saved = store.get(skey()) || {};
+  $("steps").innerHTML = EXO.steps.map((st, i) => stepHTML(st, i, saved)).join("");
+  $("full").hidden = true; $("full").innerHTML = "";
+  renderTables();
+  bindSteps();
+  updateScore();
+}
+
+function fieldHTML(st, fd, saved) {
+  const id = `in-${st.key}-${fd.id}`, v = saved[`${st.key}-${fd.id}`];
+  const lab = fd.label ? `<label for="${id}">${fd.label}</label>` : "";
+  if (fd.kind === "select")
+    return `${lab}<select id="${id}">${fd.options.map(o => `<option value="${o}"${String(v) === String(o) ? " selected" : ""}>${o}</option>`).join("")}</select>${fd.unit ? `<span class="unit">${fd.unit}</span>` : ""}`;
+  return `${lab}<input type="text" inputmode="decimal" id="${id}" autocomplete="off" style="width:${fd.width || "5em"}" value="${v ?? ""}">${fd.unit ? `<span class="unit">${fd.unit}</span>` : ""}`;
+}
+
+function stepHTML(st, i, saved) {
+  let inputs;
+  const btn = `<button type="button" class="ghost chk" data-i="${i}">Έλεγχος</button>`;
+  if (st.type === "pick") {
+    inputs = `<div class="row">${st.fields.map(fd => fieldHTML(st, fd, saved)).join("")}${btn}</div>`;
+  } else if (st.type === "choice") {
+    inputs = `<div class="row"><div class="radios" role="radiogroup" aria-label="${st.q.replace(/<[^>]+>/g, "")}">
+      ${st.options.map(([v, l]) => `<label><input type="radio" name="ch-${st.key}" value="${v}"${saved[st.key] === v ? " checked" : ""}> ${l}</label>`).join("")}
+      </div>${btn}</div>`;
+  } else {
+    inputs = `<div class="row"><label class="sym" for="in-${st.key}">${symOf(st)} =</label>
+      <input type="text" inputmode="decimal" id="in-${st.key}" autocomplete="off" value="${saved[st.key] ?? ""}">
+      <span class="unit">${unitOf(st)}</span>${btn}</div>`;
+  }
+  return `<li class="step" id="step-${i}"><span class="n">${i + 1}</span><div class="body">
+    <span class="q">${st.q}</span>${inputs}
+    <div class="fb" id="fb-${i}" hidden></div>
+    <div class="row"><button type="button" class="link hintb" data-i="${i}">Υπόδειξη</button>
+      <button type="button" class="link solb" data-i="${i}" hidden>Λύση βήματος</button></div>
+    <div class="hint" id="hint-${i}" hidden>${hintOf(st)}</div>
+    <div class="sol" id="sol-${i}" hidden></div></div></li>`;
+}
+
+function bindSteps() {
+  const run = i => { check(i); save(); updateScore(); };
+  document.querySelectorAll(".chk").forEach(b => b.addEventListener("click", () => run(+b.dataset.i)));
+  document.querySelectorAll(".hintb").forEach(b => b.addEventListener("click", () => { const h = $("hint-" + b.dataset.i); h.hidden = !h.hidden; }));
+  document.querySelectorAll(".solb").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.i, el = $("sol-" + i); el.innerHTML = stepSolution(i); el.hidden = !el.hidden; }));
+  document.querySelectorAll("#steps input, #steps select").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") run(+inp.closest(".step").id.split("-")[1]); });
+    inp.addEventListener("change", save);
+  });
+}
+
+function pickValues(st) {
+  const o = {}; st.fields.forEach(fd => { const raw = $(`in-${st.key}-${fd.id}`).value; o[fd.id] = fd.kind === "select" ? raw : parse(raw); });
+  return o;
+}
+function save() {
+  const o = {};
+  EXO.steps.forEach(st => {
+    if (st.type === "pick") st.fields.forEach(fd => o[`${st.key}-${fd.id}`] = $(`in-${st.key}-${fd.id}`).value);
+    else if (st.type === "choice") { const r = document.querySelector(`input[name="ch-${st.key}"]:checked`); if (r) o[st.key] = r.value; }
+    else o[st.key] = $("in-" + st.key).value;
+  });
+  store.set(skey(), o);
+}
+
+function setState(i, cls, html) {
+  const li = $("step-" + i), fb = $("fb-" + i);
+  li.classList.remove("ok", "bad", "half");
+  li.classList.add(cls); fb.className = "fb " + cls; fb.innerHTML = html; fb.hidden = false;
+  li.querySelector(".solb").hidden = false;
+  li.dataset.state = cls;
+}
+
+function stepSolution(i) {
+  const st = EXO.steps[i];
+  if (st.type === "pick") return st.solution(P, X);
+  if (st.type === "choice") return st.why(P, X);
+  return `<span class="eq">${st.sol(P, X)}</span>`;
+}
+
+function check(i) {
+  const st = EXO.steps[i];
+  if (st.type === "pick") { const [cls, msg] = st.judge(pickValues(st), P, X); setState(i, cls, msg); return; }
+  if (st.type === "choice") {
+    const r = document.querySelector(`input[name="ch-${st.key}"]:checked`);
+    if (!r) { setState(i, "bad", "Διάλεξε μία απάντηση."); return; }
+    if (r.value === st.answer(P, X)) setState(i, "ok", "Σωστό. " + st.why(P, X));
+    else setState(i, "bad", "Λάθος. " + st.why(P, X));
+    return;
+  }
+  const v = parse($("in-" + st.key).value);
+  if (!Number.isFinite(v)) { setState(i, "bad", "Γράψε έναν αριθμό (με τελεία ή κόμμα για τα δεκαδικά)."); return; }
+  const c = ctxFromInputs();
+  const exact = X[st.key], follow = st.val(P, c);
+  const rel = st.rel ?? 0.01, abs = st.abs ?? 0, dec = st.dec ?? 2, u = unitOf(st) === "–" ? "" : " " + unitOf(st);
+  if (near(v, exact, rel, abs)) { setState(i, "ok", `Σωστό. ${symOf(st)} = ${f(exact, dec)}${u}`); return; }
+  if (near(v, follow, rel, abs)) {
+    setState(i, "half", `Σωστό με βάση τις δικές σου προηγούμενες τιμές, αλλά κάποιο προηγούμενο βήμα έχει λάθος (σωστό: ${f(exact, dec)}${u}).`); return; }
+  if (st.alt && st.alt(P, X).some(a => near(v, a, rel, abs))) {
+    setState(i, "half", `Η απόλυτη τιμή είναι σωστή, αλλά πρόσεξε το πρόσημο: ${f(exact, dec)}${u}.${st.altMsg ? " " + st.altMsg : ""}`); return; }
+  if (st.special) { const m = st.special(v, P, c); if (m) { setState(i, "half", m); return; } }
+  for (const [fn, msg] of st.traps || []) {
+    if (near(v, fn(P, c), rel, abs) || near(v, fn(P, X), rel, abs)) { setState(i, "bad", "Λάθος. " + msg); return; }
+  }
+  if (Math.sign(v) !== Math.sign(follow) && near(-v, follow, rel, abs)) { setState(i, "bad", "Λάθος πρόσημο."); return; }
+  const dir = v > follow ? "μεγαλύτερη" : "μικρότερη";
+  setState(i, "bad", `Λάθος: η τιμή σου είναι ${dir} από τη σωστή κατά ${f(Math.abs(v / follow - 1) * 100, 0)}%. Δες την υπόδειξη.`);
+}
+
+function updateScore() {
+  const n = EXO.steps.length;
+  const ok = [...document.querySelectorAll(".step")].filter(li => li.dataset.state === "ok").length;
+  $("score").textContent = `${ok} / ${n} σωστά`;
+  $("meterBar").style.width = (ok / n * 100) + "%";
+}
+
+function fullSolution() {
+  return EXO.steps.map((st, i) => `<div class="lbl">${i + 1}. ${st.q}</div>` +
+    (st.type ? `<p>${stepSolution(i)}</p>` : `<div class="eq">${st.sol(P, X)}</div>`)).join("");
+}
+
+function wire() {
+  Object.keys(EX).forEach((id, k) => EX[id].salt = 7919 * (k + 1));
+  const fromHash = () => { const h = location.hash.slice(1); EXID = EX[h] ? h : PAGE.first; render(); };
+  window.addEventListener("hashchange", fromHash);
+  $("codeForm").addEventListener("submit", e => { e.preventDefault(); const v = parseInt($("code").value, 10); if (v > 0) { CODE = v; render(); } });
+  $("newBtn").addEventListener("click", () => { CODE = 1 + Math.floor(Math.random() * 99999); render(); });
+  $("checkAll").addEventListener("click", () => {
+    EXO.steps.forEach((st, i) => {
+      const has = st.type === "pick" ? st.fields.some(fd => fd.kind !== "select" && $(`in-${st.key}-${fd.id}`).value.trim() !== "")
+        : st.type === "choice" ? !!document.querySelector(`input[name="ch-${st.key}"]:checked`)
+        : $("in-" + st.key).value.trim() !== "";
+      if (has) check(i); });
+    save(); updateScore(); });
+  $("clearAll").addEventListener("click", () => { store.set(skey(), {}); render(); });
+  $("showFull").addEventListener("click", () => { const el = $("full"); if (el.hidden) el.innerHTML = fullSolution(); el.hidden = !el.hidden; });
+  fromHash();
+}
+// ===================================================================== end of engine
+
+// =====================================================================================
+// Beam bar selection
+// =====================================================================================
+// ---------- beam bars (one layer, one diameter) ----------
+function feasibleBars(p, X) {
+  return DIAMS.some(D => { const n = Math.max(2, Math.ceil(0.95 * X.As / barArea(1, D)));
+    return n <= maxInRow(D, p.b) && barArea(n, D) >= X.Asmin; });
+}
+function judgeBeamBars(n, D) {
+  if (!Number.isFinite(n) || n < 1) return ["bad", "Δώσε τον αριθμό των ράβδων."];
+  const req = X.As, A = barArea(n, D), mx = maxInRow(D, P.b), probs = [];
+  if (n < 2) probs.push("Χρειάζονται τουλάχιστον 2 ράβδοι (μία σε κάθε γωνία του συνδετήρα).");
+  if (A < 0.95 * req) probs.push(`A<sub>s,prov</sub> = ${f(A)} cm² < 0.95 · ${f(req)} = ${f(0.95 * req)} cm²: ανεπαρκής.`);
+  if (A < X.Asmin) probs.push(`A<sub>s,prov</sub> = ${f(A)} cm² < A<sub>s,min</sub> = ${f(X.Asmin)} cm².`);
+  if (n > mx) probs.push(`${n}Ø${D} δεν χωρούν σε μία στρώση σε πλάτος ${f(P.b * 1000, 0)} mm (έως ${mx}Ø${D}).`);
+  if (probs.length) return ["bad", "Λάθος. " + probs.join(" ")];
+  const r = A / req;
+  if (r > 1.30) return ["half", `Επαρκής (${n}Ø${D} = ${f(A)} cm², λόγος ${f(r)}), αλλά αντιοικονομικός· δοκίμασε μικρότερη διάμετρο ή λιγότερες ράβδους.`];
+  return ["ok", `Σωστό. ${n}Ø${D} = ${f(A)} cm² ≥ 0.95 · ${f(req)} cm² (λόγος ${f(r)}), χωρούν σε μία στρώση (έως ${mx}).`];
+}
+function barOptions() {
+  const out = [];
+  for (const D of DIAMS) {
+    const n = Math.max(2, Math.ceil(0.95 * X.As / barArea(1, D) - 1e-9)), A = barArea(n, D);
+    if (n <= maxInRow(D, P.b) && A >= X.Asmin && A / X.As <= 1.30) out.push(`${n}Ø${D} (${f(A)} cm²)`);
+  }
+  return out;
+}
+const barsSolution = () => `Απαιτούνται ${f(X.As)} cm² (≥ A<sub>s,min</sub> = ${f(X.Asmin)} cm²). Αποδεκτές λύσεις σε μία στρώση: ${barOptions().join(", ")}.`;
+
+// =====================================================================================
+// Figures
+// =====================================================================================
+function svgBeam(p) {
+  const W = 560, H = 190, x0 = 50, x1 = 510, yb = 120, nA = 14, arrows = [];
+  for (let k = 0; k <= nA; k++) { const x = x0 + (x1 - x0) * k / nA;
+    arrows.push(`<line x1="${x}" y1="62" x2="${x}" y2="${yb - 8}" stroke="var(--load)" stroke-width="1.3"/><path d="M${x - 4} ${yb - 14} L${x} ${yb - 6} L${x + 4} ${yb - 14} Z" fill="var(--load)"/>`); }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Αμφιέρειστη δοκός με ομοιόμορφο φορτίο">
+    <text x="${(x0 + x1) / 2}" y="40" text-anchor="middle" font-size="14" fill="var(--load)" font-family="var(--f-num)">g₁ = ${f(p.g1)} kN/m (+ ΙΒ),  q = ${f(p.q)} kN/m</text>
+    <line x1="${x0}" y1="62" x2="${x1}" y2="62" stroke="var(--load)" stroke-width="1.3"/>${arrows.join("")}
+    <rect x="${x0}" y="${yb - 5}" width="${x1 - x0}" height="10" fill="var(--ink)"/>
+    <path d="M${x0} ${yb + 5} L${x0 - 12} ${yb + 25} L${x0 + 12} ${yb + 25} Z" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <line x1="${x0 - 18}" y1="${yb + 25}" x2="${x0 + 18}" y2="${yb + 25}" stroke="var(--ink)" stroke-width="1.6"/>
+    <path d="M${x1} ${yb + 5} L${x1 - 12} ${yb + 21} L${x1 + 12} ${yb + 21} Z" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <circle cx="${x1 - 6}" cy="${yb + 25}" r="3" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${x1 + 6}" cy="${yb + 25}" r="3" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <line x1="${x1 - 18}" y1="${yb + 29}" x2="${x1 + 18}" y2="${yb + 29}" stroke="var(--ink)" stroke-width="1.6"/>
+    <line x1="${x0}" y1="${yb + 46}" x2="${x1}" y2="${yb + 46}" stroke="var(--muted)"/>
+    <line x1="${x0}" y1="${yb + 38}" x2="${x0}" y2="${yb + 54}" stroke="var(--muted)"/><line x1="${x1}" y1="${yb + 38}" x2="${x1}" y2="${yb + 54}" stroke="var(--muted)"/>
+    <rect x="${(x0 + x1) / 2 - 52}" y="${yb + 38}" width="104" height="16" fill="var(--sheet)"/>
+    <text x="${(x0 + x1) / 2}" y="${yb + 50}" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="var(--f-num)">L = ${f(p.L)} m</text></svg>`;
+}
+// Rectangular or T section. o: {b, h, d1, d2?, comp?, beff?, hf?, top?, M?, N?, cg?}
+function svgSection(o) {
+  const wTot = o.beff || o.b, s = Math.min(250 / wTot, 190 / o.h, 300);
+  const ox = 46, oy = 30, W = ox + wTot * s + 70, H = oy + o.h * s + 50;
+  const cx = ox + wTot * s / 2, bw = o.b * s, hh = o.h * s, xl = cx - bw / 2, xr = cx + bw / 2;
+  const T = (x, y, t, a = "middle", sz = 12, col = "var(--ink)") => `<text x="${x}" y="${y}" font-size="${sz}" fill="${col}" font-family="var(--f-num)" text-anchor="${a}">${t}</text>`;
+  let shape;
+  if (o.beff) { const hf = o.hf * s, x0 = ox, x1 = ox + wTot * s;
+    shape = `<path d="M${x0} ${oy} H${x1} V${oy + hf} H${xr} V${oy + hh} H${xl} V${oy + hf} H${x0} Z" fill="var(--conc)" stroke="var(--ink)" stroke-width="1.6"/>
+      <line x1="${x0}" y1="${oy - 12}" x2="${x1}" y2="${oy - 12}" stroke="var(--muted)"/>${T(cx, oy - 17, `b<tspan font-size="9" dy="3">eff</tspan><tspan dy="-3"> = ${cm(o.beff)}</tspan>`)}
+      <line x1="${x1 + 8}" y1="${oy}" x2="${x1 + 8}" y2="${oy + hf}" stroke="var(--muted)"/>${T(x1 + 12, oy + hf / 2 + 4, `h<tspan font-size="9" dy="3">f</tspan><tspan dy="-3">=${cm(o.hf)}</tspan>`, "start", 11)}`;
+  } else shape = `<rect x="${xl}" y="${oy}" width="${bw}" height="${hh}" fill="var(--conc)" stroke="var(--ink)" stroke-width="1.6"/>`;
+  const yT = o.top ? oy + o.d1 * s : oy + hh - o.d1 * s;      // tension bars
+  const bars = y => [xl + 12, cx, xr - 12].map(x => `<circle cx="${x}" cy="${y}" r="4.2" fill="var(--ink)"/>`).join("");
+  let extra = bars(yT);
+  if (o.comp) extra += [xl + 12, xr - 12].map(x => `<circle cx="${x}" cy="${oy + (o.d2 || o.d1) * s}" r="4.2" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`).join("");
+  const yTop = o.top ? oy : yT, yBot = o.top ? yT : oy + hh;
+  extra += `<line x1="${xr + 10}" y1="${yTop}" x2="${xr + 10}" y2="${yBot}" stroke="var(--muted)"/>${T(xr + 14, (yTop + yBot) / 2 + 4, "d₁", "start", 11, "var(--muted)")}`;
+  if (o.cg) {
+    const e0 = o.beff ? o.h / 2 * o.b * (o.h - o.hf) / (o.beff * o.hf + o.b * (o.h - o.hf)) + o.hf / 2 : o.h / 2;
+    const yc = oy + e0 * s;
+    extra += `<circle cx="${cx}" cy="${yc}" r="5" fill="none" stroke="var(--accent)" stroke-width="1.5"/><line x1="${cx - 8}" y1="${yc}" x2="${cx + 8}" y2="${yc}" stroke="var(--accent)"/><line x1="${cx}" y1="${yc - 8}" x2="${cx}" y2="${yc + 8}" stroke="var(--accent)"/>${T(cx + 10, yc - 6, "ΚΒ", "start", 10, "var(--accent)")}`;
+  }
+  const lab = o.beff ? `b<tspan font-size="9" dy="3">w</tspan><tspan dy="-3"> = ${cm(o.b)}</tspan>` : `b = ${cm(o.b)}`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${Math.round(W)}" role="img" aria-label="Διατομή">${shape}${extra}
+    <line x1="${ox - 14 + (o.beff ? 0 : xl - ox)}" y1="${oy}" x2="${ox - 14 + (o.beff ? 0 : xl - ox)}" y2="${oy + hh}" stroke="var(--muted)"/>
+    <text x="${ox - 20 + (o.beff ? 0 : xl - ox)}" y="${oy + hh / 2}" font-size="12" fill="var(--ink)" font-family="var(--f-num)" text-anchor="middle" transform="rotate(-90 ${ox - 20 + (o.beff ? 0 : xl - ox)} ${oy + hh / 2})">h = ${cm(o.h)}</text>
+    <line x1="${xl}" y1="${oy + hh + 14}" x2="${xr}" y2="${oy + hh + 14}" stroke="var(--muted)"/>${T(cx, oy + hh + 30, lab)}</svg>`;
+}
+
+// =====================================================================================
+// Reference tables
+// =====================================================================================
+function renderTables() {
+  const parts = [];
+  const want = new Set(EXO.tables);
+  if (want.has("muw")) {
+    const half = Math.ceil(MU_OMEGA.length / 2);
+    const tbl = rows => `<table><thead><tr><th>μ</th><th>ω</th></tr></thead><tbody>${rows.map(([m, w]) => `<tr><td>${f(m)}</td><td>${f(w, 4)}</td></tr>`).join("")}</tbody></table>`;
+    parts.push(`<div><p class="muted" style="font-size:.82rem">Ορθογωνική διατομή χωρίς θλιβόμενο οπλισμό (μ<sub>lim</sub> = ${MU_LIM})</p><div class="mw">${tbl(MU_OMEGA.slice(0, half))}${tbl(MU_OMEGA.slice(half))}</div></div>`);
+  }
+  if (want.has("muw12")) {
+    parts.push(`<div><table><caption>Ορθογωνική διατομή με θλιβόμενο οπλισμό: ω<sub>1</sub> / ω<sub>2</sub></caption>
+      <thead><tr><th>μ<sub>Eds</sub></th>${D2D.map(r => `<th colspan="2">d<sub>2</sub>/d = ${f(r)}</th>`).join("")}</tr>
+      <tr><th></th>${D2D.map(() => "<th>ω<sub>1</sub></th><th>ω<sub>2</sub></th>").join("")}</tr></thead>
+      <tbody>${MU12.map((m, i) => `<tr><td>${f(m)}</td>${W12[i].map(([a, b]) => `<td>${f(a, 3)}</td><td>${f(b, 3)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+  }
+  if (want.has("tbeam")) {
+    const cell = v => v == null ? "<td></td>" : `<td>${f(v, 3)}</td>`;
+    parts.push(`<div><table><caption>Πλακοδοκοί: ω για h<sub>f</sub>/d = 0.20–0.40 και b<sub>eff</sub>/b<sub>w</sub> = 10, 5, 3, 2, 1 (κενά: μ<sub>Eds</sub> > μ<sub>lim</sub>)</caption>
+      <thead><tr><th>μ<sub>Eds</sub></th>${THF.map(h => `<th colspan="5">h<sub>f</sub>/d = ${f(h)}</th>`).join("")}</tr>
+      <tr><th></th>${THF.map(() => TRAT.map(r => `<th>${r}</th>`).join("")).join("")}</tr></thead>
+      <tbody>${TMU.map((m, i) => `<tr><td>${f(m)}</td>${THF.map(h => TRAT.map(r => cell(TW[h][r][i])).join("")).join("")}</tr>`).join("")}
+      <tr><th>μ<sub>lim</sub></th>${THF.map(h => TLIM[h].map(v => cell(v[0])).join("")).join("")}</tr>
+      <tr><th>ω<sub>lim</sub></th>${THF.map(h => TLIM[h].map(v => cell(v[1])).join("")).join("")}</tr></tbody></table></div>`);
+  }
+  const small = [];
+  if (want.has("rho")) small.push(`<table><caption>ρ<sub>min</sub> = 0.5 f<sub>ctm</sub>/f<sub>yk</sub> και ρ<sub>max</sub> κρίσιμων περιοχών (EC8, ΚΠΜ, ρ' = ρ<sub>max</sub>/2), B500C</caption>
+    <thead><tr><th>Σκυρόδεμα</th>${Object.keys(RHO_MIN).map(k => `<th>C${k}</th>`).join("")}</tr></thead>
+    <tbody><tr><th>ρ<sub>min</sub> (‰)</th>${Object.values(RHO_MIN).map(v => `<td>${f(v)}</td>`).join("")}</tr>
+    <tr><th>ρ<sub>max</sub> (‰)</th>${Object.values(RHO_MAX).map(v => `<td>${f(v)}</td>`).join("")}</tr></tbody></table>`);
+  if (want.has("rows")) small.push(`<table><caption>Μέγιστος αριθμός ράβδων σε μία στρώση (συνδετήρες Ø8, επικάλυψη 35 mm, d<sub>g</sub> = 16 mm)</caption>
+    <thead><tr><th>Ø \\ b (mm)</th>${B_COLS.map(b => `<th>${b}</th>`).join("")}</tr></thead>
+    <tbody>${DIAMS.map(D => `<tr><th>Ø${D}</th>${MAX_IN_ROW[D].map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+  if (want.has("areas")) small.push(`<table><caption>Εμβαδόν ράβδων (cm²)</caption>
+    <thead><tr><th>Ø</th>${[1,2,3,4,5,6].map(n => `<th>${n}</th>`).join("")}</tr></thead>
+    <tbody>${DIAMS.map(D => `<tr><th>Ø${D}</th>${[1,2,3,4,5,6].map(n => `<td>${f(barArea(n, D))}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+  if (small.length) parts.push(`<div>${small.join("")}</div>`);
+  $("tables").innerHTML = parts.join("");
+}
+
+wire();
+</script>
