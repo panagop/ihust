@@ -76,6 +76,8 @@ parts:
 
   - caption: Επισκευές & ενισχύσεις
     chapters:
+    - file: repairs/moment_rotation_beams_kanepe2022.ipynb
+    - file: repairs/moment_rotation_columns_kanepe2022.ipynb
     - file: repairs/moment_rotation_beams.ipynb
     - file: repairs/moment_rotation_columns.ipynb
     - file: repairs/homework/repairs_homework23_part1.ipynb
