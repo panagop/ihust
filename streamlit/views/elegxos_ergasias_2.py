@@ -55,4 +55,4 @@ for section in chk.SECTIONS:
             "Έλεγχος": [rc.symbol for rc in rows],
             "Υπόδειξη": [rc.hint for rc in rows],
         })
-        st.dataframe(df, hide_index=True, use_container_width=True)
+        st.dataframe(df, hide_index=True, width="stretch")
