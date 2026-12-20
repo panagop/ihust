@@ -23,4 +23,7 @@
 ## Environment
 
 - uv, Python 3.12 (`requires-python = ">=3.12,<3.13"`; openseespy needs it on Linux).
-- Streamlit app: `streamlit/app.py`. Docs: `docs/` (Jupyter Book).
+- Streamlit app: `streamlit/app.py`. Docs: `docs/` (Jupyter Book 1.x).
+- The book is published to GitHub Pages (`gh-pages`, https://panagop.github.io/ihust/) only by
+  hand: `.\publish.ps1` (build, add `static/`, ghp-import). `-BuildOnly` to check locally first.
+  It refuses to publish uncommitted or unpushed work. Publish only when asked.
