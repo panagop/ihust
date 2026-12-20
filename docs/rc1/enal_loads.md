@@ -26,9 +26,11 @@ $M_A=-p_{\Delta}\cdot\dfrac{L_{πρ}^2}{2}=-8.0\text{kN/m}\cdot\dfrac{(2.0\text{
 
 Η ροπή στο μέσο του ανοίγματος ΑΒ υπολογίζεται από τη σχέση:
 
-$M_{AB,μέσο}=\dfrac{M_A+M_B}{2}+\dfrac{p\cdot L^2}{8}=$
+$$
+M_{AB,μέσο}=\dfrac{M_A+M_B}{2}+\dfrac{p\cdot L^2}{8}
+$$ (moment_beam_middle)
 
-$=\dfrac{-16.0\text{kNm}+0.0\text{kNm}}{2}+\dfrac{8.0\text{kN/m}\cdot (4.0\text{m})^2}{8}=8.0\text{kNm}$
+$M_{AB,μέσο}=\dfrac{-16.0\text{kNm}+0.0\text{kNm}}{2}+\dfrac{8.0\text{kN/m}\cdot (4.0\text{m})^2}{8}=8.0\text{kNm}$
 
 
 ```{figure} images/enal/katholiki.png
@@ -55,7 +57,7 @@ $M_A=-p_{\Delta}\cdot\dfrac{L_{πρ}^2}{2}=-8.0\text{kN/m}\cdot\dfrac{(2.0\text{
 Στην περίπτωση αυτή, η ροπή στην στήριξη του προβόλου (Α) είναι:
 $M_A=-p_{E}\cdot\dfrac{L_{πρ}^2}{2}=-4.0\text{kN/m}\cdot\dfrac{(2.0\text{m})^2}{2}=-8.0\text{kNm}$
 
-Οπότε η ροπή στο μέσο του ανοίγματος ΑΒ υπολογίζεται από τη [σχέση](#moment_beam_middle):
+Οπότε η ροπή στο μέσο του ανοίγματος ΑΒ υπολογίζεται από τη σχέση {eq}`moment_beam_middle`:
 
 $M_{AB,μέσο}=\dfrac{M_A+M_B}{2}+\dfrac{p_{\Delta}\cdot L_{AB}^2}{8}=\dfrac{-8.0\text{kNm}+0.0\text{kNm}}{2}+\dfrac{8.0\text{kN/m}\cdot (4.0\text{m})^2}{8}=12.0\text{kNm}$
 
