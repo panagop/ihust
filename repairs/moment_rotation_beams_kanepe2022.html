@@ -1,0 +1,1705 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός &#8212; Structural courses jupyter book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'repairs/moment_rotation_beams_kanepe2022';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: υποστύλωμα" href="moment_rotation_columns_kanepe2022.html" />
+    <link rel="prev" title="Παράδειγμα διαστασιολόγησης υποστυλώματος σε διάτμηση" href="../rc3/columns_shear_reinforcement.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_civil.png" class="logo__image only-light" alt="Structural courses jupyter book - Home"/>
+    <img src="../_static/logo_civil.png" class="logo__image only-dark pst-js-only" alt="Structural courses jupyter book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Ihu Courses Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Intro</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../markdown.html">Markdown Files</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Στατική με Μητρώα</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mitroa/examples.html">Εφαρμογές</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example1.html">Στατική με Μητρώα - Παράδειγμα 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example2.html">Στατική με Μητρώα - Παράδειγμα 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example3.html">Εφαρμογή 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example4.html">Εφαρμογή 4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example5.html">Εφαρμογή 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example6.html">Εφαρμογή 6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example7.html">Εφαρμογή 7</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example7-trans.html">Εφαρμογή 7 - Χρήση μητρώων μετασχηματισμού</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example8-trans.html">Εφαρμογή 8 - Χρήση μητρώων μετασχηματισμού σε μη ορθογωνικό φορέα</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example9.html">Εφαρμογή 9 - Δικτύωμα</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/examples/example10.html">Εφαρμογή 10 - Δικτύωμα</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mitroa/modelling.html">Προσομοίωση σε λογισμικό</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/statics_vs_sap.html">Στατική vs SAP2000</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/sap2000_default.html">Επίλυση πλαισίου με το SAP2000 (default)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/sap2000_no_shear.html">Επίλυση πλαισίου με το SAP2000 (αγνοώντας το έργο των τεμνουσών)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/frame2d_pi.html">Επίλυση πλαισίου με το Frame2d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/sap2000_truss.html">Επίλυση δικτυώματος με το SAP2000</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitroa/modelling/frame2d_truss.html">Επίλυση δικτυώματος με το Frame2d</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Οπλισμένο Σκυρόδεμα 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../rc1/markdown-01.html">Διαστασιολόγηση δοκών</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rc1/enal_loads.html">Παράδειγμα χρήσης εναλλακτών φορτίσεων σε δοκό</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../rc1/grades.html">Βαθμολογίες ασκήσεων</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Οπλισμένο Σκυρόδεμα 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../rc2/homework.html">Εργασία - Έλεγχος αποτελεσμάτων SAP2000</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../rc2/homework/homework_2021-22/intro.html">Εργασίες 2021-22</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2021-22/betonII_lab_01_2021.html">ΟΣ2 ΙΙ (2021-22): Δεδομένα - Αρχικοί υπολογισμοί</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2021-22/betonII_lab_02-Sap_results_tables_2021.html">ΟΣ2 ΙΙ (2021-22): Αποτελέσματα SAP2000 - Περιβάλλουσες</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../rc2/homework/homework_2022-23/intro.html">Εργασίες 2022-23</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2022-23/betonII_lab_01_2022.html">ΟΣ2 ΙΙ (2022-23): Δεδομένα - Αρχικοί υπολογισμοί</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2022-23/betonII_lab_02-Sap_results_tables_2022.html">ΟΣ2 ΙΙ (2022-23): Αποτελέσματα SAP2000 - Περιβάλλουσες</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../rc2/homework/homework_2023-24/intro.html">Εργασίες 2023-24</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2023-24/betonII_lab_01_2023.html">ΟΣ2 ΙΙ (2023-24): Δεδομένα - Αρχικοί υπολογισμοί</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2023-24/betonII_lab_02-Sap_results_tables_2023.html">ΟΣ2 ΙΙ (2023-24): Αποτελέσματα SAP2000 - Περιβάλλουσες</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../rc2/homework/homework_2024-25/intro.html">Εργασίες 2024-25</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2024-25/betonII_lab_01_2024.html">ΟΣ2 ΙΙ (2024-25): Δεδομένα - Αρχικοί υπολογισμοί</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rc2/homework/homework_2024-25/betonII_lab_02-Sap_results_tables_2024.html">ΟΣ2 ΙΙ (2024-25): Αποτελέσματα SAP2000 - Περιβάλλουσες</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../rc2/shear.html">Διαστασιολόγηση σε διάτμηση</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rc2/shear/beams_shear_reinforcement.html">Παράδειγμα διαστασιολόγησης δοκού σε διάτμηση</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Οπλισμένο Σκυρόδεμα 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../rc3/columns_shear_reinforcement.html">Παράδειγμα διαστασιολόγησης υποστυλώματος σε διάτμηση</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Επισκευές &amp; ενισχύσεις</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="moment_rotation_columns_kanepe2022.html">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: υποστύλωμα</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="moment_rotation_beams.html">Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ.</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="moment_rotation_columns.html">Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ.</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="homework/repairs_homework23_part1.html">Επισκευές/Ενισχύσεις - Μέρος 1 (Νοέμ. 2023)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="homework/repairs_homework23_part2.html">Επισκευές/Ενισχύσεις - Μέρος 2 (Νοεμ.2023)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MiniAppz</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../miniappz/index.html">Mini Appz</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../miniappz/blabla2.html">Interactive Linear Interpolation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../miniappz/blabla3.html">Normal Distribution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../miniappz/blabla4.html">Κέντρο βάρους πλακοδοκών</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../miniappz/blabla5.html">Δοκός υπό ομοιόμορφη φόρτιση</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Βιβλιογραφία</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/panagop/ihust/main?urlpath=tree/docs/repairs/moment_rotation_beams_kanepe2022.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/panagop/ihust" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/panagop/ihust/edit/main/docs/repairs/moment_rotation_beams_kanepe2022.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/panagop/ihust/issues/new?title=Issue%20on%20page%20%2Frepairs/moment_rotation_beams_kanepe2022.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/repairs/moment_rotation_beams_kanepe2022.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Δεδομένα παραδείγματος</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Διαστάσεις της διατομής</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Υλικά (μέσες τιμές)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Οπλισμός</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Αξονική δύναμη και μήκος διάτμησης</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Δεδομένα χρήστη</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Συναρτήσεις για τα γεωμετρικά στοιχεία και τα ποσοστά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Συναρτήσεις για την καμπυλότητα και τη ροπή διαρροής</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Συναρτήσεις για τη στροφή χορδής στη διαρροή</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Συναρτήσεις για τη στροφή χορδής στην αστοχία</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Συναρτήσεις για τη διατμητική αντοχή</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Αποτελέσματα</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Εμβαδά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Γεωμετρικά στοιχεία</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Ποσοστά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Καμπυλότητα και ροπή διαρροής</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Διαρροή του εφελκυόμενου οπλισμού</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Μη γραμμικότητα των παραμορφώσεων του θλιβόμενου σκυροδέματος</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Τελικές τιμές στη διαρροή</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Στροφή χορδής στη διαρροή</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v">Τέμνουσα λοξής ρηγμάτωσης – συντελεστής αv</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#y">Υπολογισμός της θy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Στροφή χορδής στην αστοχία</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Αρχικό διάγραμμα Μ-θ (χωρίς τον έλεγχο για τη διάτμηση)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Διατμητική αντοχή και σειρά εμφάνισης αστοχιών</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Έλεγχος πρόωρης αστοχίας από διάτμηση</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Τελικές τιμές</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Τελικό διάγραμμα Μ-θ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sap2000">Αποτελέσματα για το SAP2000</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hinge-property">Ιδιότητες πλαστικής άρθρωσης (<em>Hinge Property</em>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Ενεργός δυσκαμψία – μειωτικός συντελεστής για το SAP2000</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Θετικές ροπές</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>Υπολογισμός του διαγράμματος ροπών–στροφών χορδής (<span class="math notranslate nohighlight">\(M\)</span>–<span class="math notranslate nohighlight">\(\theta\)</span>) μιας κρίσιμης διατομής και των
+δεδομένων της πλαστικής άρθρωσης για το SAP2000, σύμφωνα με τον ΚΑΝ.ΕΠΕ. 2022 (3η Αναθεώρηση).
+Συνοδεύει το κεφ. 8 των σημειώσεων «Προσομοίωση φορέων σε λογισμικό πεπερασμένων στοιχείων»· τα
+αποτελέσματα είναι ίδια με αυτά των σημειώσεων.</p>
+<p>Οι σχέσεις του ΚΑΝ.ΕΠΕ. είναι συχνά εμπειρικές και ισχύουν <strong>μόνο στις μονάδες στις οποίες
+γράφτηκαν</strong>. Τα δεδομένα δίνονται σε m, MPa και kN· κάθε συνάρτηση γράφει τις μονάδες που ζητά η
+σχέση και κάνει μόνη της τις μετατροπές.</p>
+<p>Τα διαγράμματα υπολογίζονται με τις <strong>μέσες</strong> τιμές των αντοχών των υλικών (Παρ. 4.1, Πίν. Π4.1,
+σελ. 4-28).</p>
+<p><strong>Διαφορές από το αρχείο των παλαιότερων σημειώσεων (ΚΑΝ.ΕΠΕ. 2017, <a class="reference internal" href="moment_rotation_beams.html"><span class="std std-doc">moment_rotation_beams.ipynb</span></a>):</strong></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(V_{R,c}\)</span> (Σ.3): πολλαπλασιάζεται επί <span class="math notranslate nohighlight">\(b_w d\)</span> (όπως στο κείμενο του 2022), με <span class="math notranslate nohighlight">\(\rho_L\)</span> το
+ποσοστό του <strong>εφελκυόμενου</strong> οπλισμού (όχι το <span class="math notranslate nohighlight">\(\rho_{tot}\)</span>) και <span class="math notranslate nohighlight">\(\sigma_c = N/A_c \le 0.2f_c\)</span>.</p></li>
+<li><p>Όταν η διάτμηση προηγείται της διαρροής, η πλαστική στροφή μετά τη διατμητική αστοχία είναι
+<span class="math notranslate nohighlight">\(0.4\,\theta_y\)</span> (§7.2.4.2α).</p></li>
+<li><p>Η τομή της <span class="math notranslate nohighlight">\(V_R L_s\)</span> με τη <span class="math notranslate nohighlight">\(M_y\)</span> βρίσκεται αναλυτικά (χωρίς sympy).</p></li>
+<li><p>Τα δεδομένα δίνονται σε MPa (όχι kPa)· οι μετατροπές γίνονται μέσα στις συναρτήσεις.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Αν λείπουν οι βιβλιοθήκες (π.χ. σε νέο περιβάλλον):</span>
+<span class="c1"># !pip install numpy matplotlib</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id2">
+<h2>Δεδομένα παραδείγματος<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>Δίνεται η διατομή της μεσαίας στήριξης των δοκών του ισογείου του φορέα των σημειώσεων
+(κεφ. 8, «Παράδειγμα υπολογισμού δοκού»). Υπολογίζεται το διάγραμμα για <strong>αρνητικές ροπές</strong>
+(εφελκυσμός του άνω οπλισμού). Για τις θετικές ροπές δείτε το τέλος του αρχείου.</p>
+<p><img alt="Διατομή δοκού" src="../_images/beamsection.png" /></p>
+<section id="id3">
+<h3>Διαστάσεις της διατομής<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(b = 0.25\)</span> m (πλάτος της θλιβόμενης ζώνης), <span class="math notranslate nohighlight">\(h = 0.60\)</span> m</p>
+</section>
+<section id="id4">
+<h3>Υλικά (μέσες τιμές)<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(f_c = 16\)</span> MPa, <span class="math notranslate nohighlight">\(E_c = 25.3\)</span> GPa, <span class="math notranslate nohighlight">\(f_y = f_{yw} = 500\)</span> MPa, <span class="math notranslate nohighlight">\(E_s = 200\)</span> GPa</p>
+</section>
+<section id="id5">
+<h3>Οπλισμός<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(c_{nom} = 30\)</span> mm</p></li>
+<li><p>εφελκυόμενος 5Ø18 (<span class="math notranslate nohighlight">\(A_s = 12.72\)</span> cm²), θλιβόμενος 3Ø18 (<span class="math notranslate nohighlight">\(A_s' = 7.63\)</span> cm²)</p></li>
+<li><p>χωρίς ενδιάμεσο και δισδιαγώνιο οπλισμό</p></li>
+<li><p>δίτμητοι συνδετήρες Ø8/150 (<span class="math notranslate nohighlight">\(A_{sh} = 1.01\)</span> cm²)</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>Αξονική δύναμη και μήκος διάτμησης<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(N = 0\)</span> (διαφραγματική λειτουργία)</p></li>
+<li><p><span class="math notranslate nohighlight">\(L_s = \frac{1}{2}\left(5.50 - \frac{0.45}{2} - \frac{0.45}{2}\right) = 2.525\)</span> m, το μισό του καθαρού
+ανοίγματος (Σχόλια §7.2.3, σελ. 7-13)</p></li>
+</ul>
+<blockquote>
+<div><p>Κατά τα Σχόλια του ΚΑΝ.ΕΠΕ. 2022, όταν εφελκύεται το άνω πέλμα το <span class="math notranslate nohighlight">\(L_s\)</span> είναι ο λόγος <span class="math notranslate nohighlight">\(M/V\)</span> στη
+στήριξη· η σταθερή τιμή επιτρέπεται όταν εφελκύεται το κάτω (σελ. 7-17, 7-21). Στις σημειώσεις,
+για απλότητα, λαμβάνεται η σταθερή τιμή και στις δύο φορές της κάμψης.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id7">
+<h2>Δεδομένα χρήστη<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>Στο επόμενο κελί βάζετε τα δεδομένα σας. <strong>Προσοχή στις μονάδες:</strong> μήκη σε m, τάσεις σε MPa,
+δυνάμεις σε kN.</p>
+<div class="cell tag_parameters docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Διαστάσεις της διατομής</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mf">0.25</span>          <span class="c1"># πλάτος της θλιβόμενης ζώνης [m]</span>
+<span class="n">h</span> <span class="o">=</span> <span class="mf">0.60</span>          <span class="c1"># ύψος της διατομής [m]</span>
+
+<span class="c1"># Υλικά (μέσες τιμές)</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="mf">16.0</span>         <span class="c1"># θλιπτική αντοχή σκυροδέματος [MPa]</span>
+<span class="n">Ec</span> <span class="o">=</span> <span class="mf">25300.0</span>      <span class="c1"># μέτρο ελαστικότητας σκυροδέματος [MPa]</span>
+<span class="n">fy</span> <span class="o">=</span> <span class="mf">500.0</span>        <span class="c1"># όριο διαρροής διαμήκους οπλισμού [MPa]</span>
+<span class="n">Es</span> <span class="o">=</span> <span class="mf">200000.0</span>     <span class="c1"># μέτρο ελαστικότητας χάλυβα [MPa]</span>
+<span class="n">fyw</span> <span class="o">=</span> <span class="mf">500.0</span>       <span class="c1"># όριο διαρροής συνδετήρων [MPa]</span>
+
+<span class="c1"># Οπλισμός</span>
+<span class="n">cnom</span> <span class="o">=</span> <span class="mf">0.030</span>      <span class="c1"># επικάλυψη [m]</span>
+<span class="n">nL</span> <span class="o">=</span> <span class="mi">5</span>            <span class="c1"># αριθμός εφελκυόμενων ράβδων</span>
+<span class="n">ΦL</span> <span class="o">=</span> <span class="mf">0.018</span>        <span class="c1"># διάμετρος εφελκυόμενων ράβδων [m]</span>
+<span class="n">nL2</span> <span class="o">=</span> <span class="mi">3</span>           <span class="c1"># αριθμός θλιβόμενων ράβδων</span>
+<span class="n">ΦL2</span> <span class="o">=</span> <span class="mf">0.018</span>       <span class="c1"># διάμετρος θλιβόμενων ράβδων [m]</span>
+<span class="n">nLv</span> <span class="o">=</span> <span class="mi">0</span>           <span class="c1"># αριθμός ενδιάμεσων ράβδων</span>
+<span class="n">ΦLv</span> <span class="o">=</span> <span class="mf">0.0</span>         <span class="c1"># διάμετρος ενδιάμεσων ράβδων [m]</span>
+<span class="n">nd</span> <span class="o">=</span> <span class="mi">0</span>            <span class="c1"># αριθμός δισδιαγώνιων ράβδων</span>
+<span class="n">Φd</span> <span class="o">=</span> <span class="mf">0.0</span>          <span class="c1"># διάμετρος δισδιαγώνιων ράβδων [m]</span>
+<span class="n">nw</span> <span class="o">=</span> <span class="mi">2</span>            <span class="c1"># σκέλη συνδετήρων παράλληλα στην τέμνουσα (2 για δίτμητους)</span>
+<span class="n">Φw</span> <span class="o">=</span> <span class="mf">0.008</span>        <span class="c1"># διάμετρος συνδετήρων [m]</span>
+<span class="n">s</span> <span class="o">=</span> <span class="mf">0.15</span>          <span class="c1"># αξονική απόσταση συνδετήρων [m]</span>
+
+<span class="c1"># Αξονική δύναμη (θετική η θλίψη)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mf">0.0</span>           <span class="c1"># [kN]</span>
+
+<span class="c1"># Μήκος διάτμησης</span>
+<span class="n">Ls</span> <span class="o">=</span> <span class="mf">2.525</span>        <span class="c1"># [m]</span>
+
+<span class="c1"># Αποστάσεις bi μεταξύ των συγκρατούμενων ράβδων στην περίμετρο του πυρήνα [m].</span>
+<span class="c1"># None: συγκρατούνται μόνο οι 4 γωνιακές ράβδοι (δίτμητοι συνδετήρες)</span>
+<span class="n">bi</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h2>Συναρτήσεις για τα γεωμετρικά στοιχεία και τα ποσοστά οπλισμού<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>Δεν απαιτείται να τις τροποποιήσετε.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Εμβαδό n ράβδων διαμέτρου Φ [m²]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">As_for_n_Φ</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">Φ</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">Φ</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">4</span>
+
+<span class="c1"># Απόσταση του κέντρου βάρους των ράβδων από την ακραία ίνα [m]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">d1calc</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ΦL</span><span class="p">,</span> <span class="n">Φw</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">c</span> <span class="o">+</span> <span class="n">Φw</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">ΦL</span>
+
+<span class="c1"># Ποσοστό διαμήκους οπλισμού</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ρcalc</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">A</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+
+<span class="c1"># Μηχανικό ποσοστό οπλισμού (fy, fc στις ίδιες μονάδες)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ωcalc</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">ρ</span> <span class="o">*</span> <span class="n">fy</span> <span class="o">/</span> <span class="n">fc</span>
+
+<span class="c1"># Ποσοστό εγκάρσιου οπλισμού ρs = Ash / (b·sh), με sh την αξονική απόσταση</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ρscalc</span><span class="p">(</span><span class="n">Ash</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">sh</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Ash</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">sh</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id9">
+<h2>Συναρτήσεις για την καμπυλότητα και τη ροπή διαρροής<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>ΚΑΝ.ΕΠΕ. 2022, Παράρτημα 7Α, Εξ. (Α.1)–(Α.6α), σελ. 7-42, 7-43. Οι σχέσεις είναι αδιάστατες ή
+ομογενείς, άρα αρκεί συνεπές σύστημα μονάδων. Εδώ χρησιμοποιούνται kN, m και kN/m² (οι τάσεις
+μετατρέπονται από MPa επί 1000).</p>
+<div class="math notranslate nohighlight">
+\[\xi_y = \left(\alpha^2 A^2 + 2\alpha B\right)^{1/2} - \alpha A, \qquad \alpha = \frac{E_s}{E_c}\]</div>
+<ul class="simple">
+<li><p>Διαρροή του εφελκυόμενου οπλισμού (Α.1, Α.4α):
+<span class="math notranslate nohighlight">\(A = \rho + \rho' + \rho_v + \dfrac{N}{b\,d\,f_y}\)</span>,
+<span class="math notranslate nohighlight">\(B = \rho + \rho'\delta' + 0.5\rho_v(1+\delta') + \dfrac{N}{b\,d\,f_y}\)</span>,
+<span class="math notranslate nohighlight">\((1/r)_y = \dfrac{f_y}{E_s(1-\xi_y)\,d}\)</span></p></li>
+<li><p>Μη γραμμικότητα του θλιβόμενου σκυροδέματος (Α.2, Α.5α):
+<span class="math notranslate nohighlight">\(A = \rho + \rho' + \rho_v - \dfrac{N}{1.8\,\alpha\,b\,d\,f_c}\)</span>,
+<span class="math notranslate nohighlight">\(B = \rho + \rho'\delta' + 0.5\rho_v(1+\delta')\)</span>,
+<span class="math notranslate nohighlight">\((1/r)_y = \dfrac{1.8\,f_c}{E_c\,\xi_y\,d}\)</span></p></li>
+<li><p>Ροπή διαρροής (Α.6α):</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[
+\dfrac{M_y}{b\,d^3} = (1/r)_y \left\{E_c\dfrac{\xi_y^2}{2}\left(\dfrac{1+\delta'}{2} - \dfrac{\xi_y}{3}\right)
++ \left[(1-\xi_y)\rho + (\xi_y-\delta')\rho' + \dfrac{\rho_v}{6}(1-\delta')\right](1-\delta')\dfrac{E_s}{2}\right\}
+\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ξycalc</span><span class="p">(</span><span class="n">α</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">α</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">A</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">α</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span> <span class="o">-</span> <span class="n">α</span> <span class="o">*</span> <span class="n">A</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">yield_steel</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">):</span>
+    <span class="c1"># (Α.1), (Α.4α). N [kN], b, d [m], fy, Es, Ec [MPa] → (1/r)y [1/m]</span>
+    <span class="n">fy</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">fy</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Es</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Ec</span>        <span class="c1"># [kN/m²]</span>
+    <span class="n">α</span> <span class="o">=</span> <span class="n">Es</span> <span class="o">/</span> <span class="n">Ec</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">ρ</span> <span class="o">+</span> <span class="n">ρ2</span> <span class="o">+</span> <span class="n">ρv</span> <span class="o">+</span> <span class="n">N</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">fy</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">ρ</span> <span class="o">+</span> <span class="n">ρ2</span> <span class="o">*</span> <span class="n">δ2</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">ρv</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">δ2</span><span class="p">)</span> <span class="o">+</span> <span class="n">N</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">fy</span><span class="p">)</span>
+    <span class="n">ξy</span> <span class="o">=</span> <span class="n">ξycalc</span><span class="p">(</span><span class="n">α</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+    <span class="n">φy</span> <span class="o">=</span> <span class="n">fy</span> <span class="o">/</span> <span class="p">(</span><span class="n">Es</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ξy</span><span class="p">)</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">ξy</span><span class="p">,</span> <span class="n">φy</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">yield_concrete</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">):</span>
+    <span class="c1"># (Α.2), (Α.5α). N [kN], b, d [m], fc, Es, Ec [MPa] → (1/r)y [1/m]</span>
+    <span class="n">fc</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">fc</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Es</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Ec</span>        <span class="c1"># [kN/m²]</span>
+    <span class="n">α</span> <span class="o">=</span> <span class="n">Es</span> <span class="o">/</span> <span class="n">Ec</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">ρ</span> <span class="o">+</span> <span class="n">ρ2</span> <span class="o">+</span> <span class="n">ρv</span> <span class="o">-</span> <span class="n">N</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.8</span> <span class="o">*</span> <span class="n">α</span> <span class="o">*</span> <span class="n">b</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">fc</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">ρ</span> <span class="o">+</span> <span class="n">ρ2</span> <span class="o">*</span> <span class="n">δ2</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">ρv</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">δ2</span><span class="p">)</span>
+    <span class="n">ξy</span> <span class="o">=</span> <span class="n">ξycalc</span><span class="p">(</span><span class="n">α</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+    <span class="n">φy</span> <span class="o">=</span> <span class="mf">1.8</span> <span class="o">*</span> <span class="n">fc</span> <span class="o">/</span> <span class="p">(</span><span class="n">Ec</span> <span class="o">*</span> <span class="n">ξy</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">ξy</span><span class="p">,</span> <span class="n">φy</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">Mycalc</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">φy</span><span class="p">,</span> <span class="n">ξy</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">ρ1</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">):</span>
+    <span class="c1"># (Α.6α). b, d [m], φy [1/m], Es, Ec [MPa] → My [kNm]</span>
+    <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Es</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Ec</span>                       <span class="c1"># [kN/m²]</span>
+    <span class="k">return</span> <span class="n">b</span> <span class="o">*</span> <span class="n">d</span><span class="o">**</span><span class="mi">3</span> <span class="o">*</span> <span class="n">φy</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">Ec</span> <span class="o">*</span> <span class="n">ξy</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">δ2</span><span class="p">)</span> <span class="o">-</span> <span class="n">ξy</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+                            <span class="o">+</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ξy</span><span class="p">)</span> <span class="o">*</span> <span class="n">ρ1</span> <span class="o">+</span> <span class="p">(</span><span class="n">ξy</span> <span class="o">-</span> <span class="n">δ2</span><span class="p">)</span> <span class="o">*</span> <span class="n">ρ2</span> <span class="o">+</span> <span class="n">ρv</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">δ2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">6</span><span class="p">)</span>
+                            <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">δ2</span><span class="p">)</span> <span class="o">*</span> <span class="n">Es</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id10">
+<h2>Συναρτήσεις για τη στροφή χορδής στη διαρροή<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p><strong>Στροφή χορδής στη διαρροή</strong> (Σχόλια §7.2.2, Εξ. (Σ.2α), σελ. 7-11), για δοκούς και
+υποστυλώματα:</p>
+<div class="math notranslate nohighlight">
+\[\theta_y = (1/r)_y\,\frac{L_s + a_V z}{3} + 0.0014\left(1 + 1.5\,\frac{h}{L_s}\right)
++ \frac{(1/r)_y\, d_b\, f_y}{8\sqrt{f_c}}\]</div>
+<p><strong>Μονάδες ΚΑΝ.ΕΠΕ.:</strong> <span class="math notranslate nohighlight">\(f_y\)</span>, <span class="math notranslate nohighlight">\(f_c\)</span> σε MPa· μήκη (<span class="math notranslate nohighlight">\(L_s\)</span>, <span class="math notranslate nohighlight">\(z\)</span>, <span class="math notranslate nohighlight">\(h\)</span>, <span class="math notranslate nohighlight">\(d_b\)</span>) σε m και <span class="math notranslate nohighlight">\((1/r)_y\)</span> σε m⁻¹.</p>
+<p>Ο συντελεστής <span class="math notranslate nohighlight">\(a_V\)</span> είναι 1 αν <span class="math notranslate nohighlight">\(V_{R,c} &lt; V_{Mu} = M_y/L_s\)</span> και 0 αλλιώς. <strong>Τέμνουσα λοξής
+ρηγμάτωσης</strong> (Σχόλια §7.2.2, Εξ. (Σ.3), σελ. 7-11):</p>
+<div class="math notranslate nohighlight">
+\[V_{R,c} = \left\{\max\left[180\,(100\rho_L)^{1/3},\; 35\sqrt{1+\sqrt{\frac{0.2}{d}}}\; f_c^{1/6}\right]
+\left(1+\sqrt{\frac{0.2}{d}}\right) f_c^{1/3} + 0.15\,\sigma_c\right\} b_w\, d\]</div>
+<p><strong>Μονάδες ΚΑΝ.ΕΠΕ.:</strong> <span class="math notranslate nohighlight">\(b_w\)</span> και <span class="math notranslate nohighlight">\(d\)</span> σε m, <span class="math notranslate nohighlight">\(f_c\)</span> σε MPa, <span class="math notranslate nohighlight">\(N\)</span> σε kN (θετική για θλίψη), <span class="math notranslate nohighlight">\(A_c\)</span> σε m²·
+η <span class="math notranslate nohighlight">\(V_{R,c}\)</span> προκύπτει σε kN. <span class="math notranslate nohighlight">\(\rho_L\)</span> είναι το ποσοστό του <strong>εφελκυόμενου</strong> διαμήκους οπλισμού και
+<span class="math notranslate nohighlight">\(\sigma_c = N/A_c \le 0.2 f_c\)</span> (σε kN/m², αρνητική για εφελκυσμό).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">VRccalc</span><span class="p">(</span><span class="n">ρL</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">Ac</span><span class="p">):</span>
+    <span class="c1"># (Σ.3). bw, d [m], fc [MPa], N [kN] (θλίψη &gt; 0), Ac [m²] → VR,c [kN]</span>
+    <span class="n">σc</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="n">Ac</span><span class="p">,</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">fc</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>        <span class="c1"># [kN/m²], αρνητική στον εφελκυσμό</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">v1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">180</span> <span class="o">*</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">ρL</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">35</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">fc</span><span class="o">**</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">v1</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">fc</span><span class="o">**</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">σc</span><span class="p">)</span> <span class="o">*</span> <span class="n">bw</span> <span class="o">*</span> <span class="n">d</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">θycalc</span><span class="p">(</span><span class="n">φy</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">αv</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">db</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">):</span>
+    <span class="c1"># (Σ.2α). φy [1/m], Ls, z, h, db [m], fy, fc [MPa]</span>
+    <span class="k">return</span> <span class="n">φy</span> <span class="o">*</span> <span class="p">(</span><span class="n">Ls</span> <span class="o">+</span> <span class="n">αv</span> <span class="o">*</span> <span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">+</span> <span class="mf">0.0014</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="n">Ls</span><span class="p">)</span> <span class="o">+</span> <span class="n">φy</span> <span class="o">*</span> <span class="n">db</span> <span class="o">*</span> <span class="n">fy</span> <span class="o">/</span> <span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">fc</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id11">
+<h2>Συναρτήσεις για τη στροφή χορδής στην αστοχία<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p><strong>Μέση στροφή χορδής στην αστοχία</strong> δοκών και υποστυλωμάτων με νευροχάλυβες, διαστασιολογημένων
+με τις αντισεισμικές διατάξεις μετά το 1985 (Σχόλια §7.2.4.1, Εξ. (Σ.11α), σελ. 7-16):</p>
+<div class="math notranslate nohighlight">
+\[\theta_{um} = 0.016\,(0.3^{\nu})\left[\frac{\max(0.01,\,\omega')}{\max(0.01,\,\omega-\omega')}\,f_c\right]^{0.225}
+\alpha_s^{0.35}\; 25^{\left(\alpha\,\rho_{s}\,\frac{f_{yw}}{f_c}\right)}\;\left(1.25^{100\rho_d}\right)\]</div>
+<p><strong>Μονάδες ΚΑΝ.ΕΠΕ.:</strong> <span class="math notranslate nohighlight">\(f_c\)</span> και <span class="math notranslate nohighlight">\(f_{yw}\)</span> σε MPa· τα υπόλοιπα μεγέθη είναι αδιάστατα. <span class="math notranslate nohighlight">\(\omega\)</span> είναι
+το <strong>ολικό</strong> μηχανικό ποσοστό του διαμήκους οπλισμού, <span class="math notranslate nohighlight">\(\nu = N/(b\,h\,f_c)\)</span>, <span class="math notranslate nohighlight">\(\alpha_s = L_s/h\)</span>.</p>
+<p><strong>Συντελεστής αποδοτικότητας της περίσφιγξης</strong> (Σχόλια §7.2.4.1, Εξ. (Σ.7α), σελ. 7-14):</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \left(1 - \frac{s_h}{2 b_o}\right)\left(1 - \frac{s_h}{2 h_o}\right)\left(1 - \frac{\sum b_i^2}{6\, b_o h_o}\right)\]</div>
+<p><strong>Μονάδες:</strong> μήκη σε m. <span class="math notranslate nohighlight">\(b_o\)</span>, <span class="math notranslate nohighlight">\(h_o\)</span> οι διαστάσεις του πυρήνα (στον άξονα των συνδετήρων), <span class="math notranslate nohighlight">\(s_h\)</span> η
+αξονική απόσταση των συνδετήρων και <span class="math notranslate nohighlight">\(b_i\)</span> οι αποστάσεις των συγκρατούμενων ράβδων κατά την
+περίμετρο.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">αcalc</span><span class="p">(</span><span class="n">sh</span><span class="p">,</span> <span class="n">bo</span><span class="p">,</span> <span class="n">ho</span><span class="p">,</span> <span class="n">Σbi2</span><span class="p">):</span>
+    <span class="c1"># (Σ.7α). Μήκη [m]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sh</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">bo</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sh</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ho</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">Σbi2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">bo</span> <span class="o">*</span> <span class="n">ho</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">θumcalc</span><span class="p">(</span><span class="n">ν</span><span class="p">,</span> <span class="n">ωtot</span><span class="p">,</span> <span class="n">ω2</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">α</span><span class="p">,</span> <span class="n">ρs</span><span class="p">,</span> <span class="n">ρd</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">fyw</span><span class="p">):</span>
+    <span class="c1"># (Σ.11α). fc, fyw [MPa]</span>
+    <span class="n">part1</span> <span class="o">=</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">ω2</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">ωtot</span> <span class="o">-</span> <span class="n">ω2</span><span class="p">)</span> <span class="o">*</span> <span class="n">fc</span><span class="p">)</span><span class="o">**</span><span class="mf">0.225</span>
+    <span class="n">part2</span> <span class="o">=</span> <span class="n">αs</span><span class="o">**</span><span class="mf">0.35</span>
+    <span class="n">part3</span> <span class="o">=</span> <span class="mf">25.0</span><span class="o">**</span><span class="p">(</span><span class="n">α</span> <span class="o">*</span> <span class="n">ρs</span> <span class="o">*</span> <span class="n">fyw</span> <span class="o">/</span> <span class="n">fc</span><span class="p">)</span>
+    <span class="n">part4</span> <span class="o">=</span> <span class="mf">1.25</span><span class="o">**</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">ρd</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">0.016</span> <span class="o">*</span> <span class="mf">0.3</span><span class="o">**</span><span class="n">ν</span> <span class="o">*</span> <span class="n">part1</span> <span class="o">*</span> <span class="n">part2</span> <span class="o">*</span> <span class="n">part3</span> <span class="o">*</span> <span class="n">part4</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id12">
+<h2>Συναρτήσεις για τη διατμητική αντοχή<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>Η διατμητική αντοχή μειώνεται με το πλαστικό τμήμα του δείκτη πλαστιμότητας στροφών,
+<span class="math notranslate nohighlight">\(\mu_\theta^{pl} = \theta/\theta_y - 1\)</span> (§7.2.4.2, σελ. 7-20· Παρ. 7Γ, Εξ. (Γ.1), (Γ.2), σελ. 7-49):</p>
+<div class="math notranslate nohighlight">
+\[V_R = \frac{h - x}{2L_s}\,\min(N;\,0.55\,A_c f_c) + \left(1 - 0.05\min(5;\,\mu_\theta^{pl})\right)
+\left[0.16\max(0.5;\,100\rho_{tot})\left(1 - 0.16\min(5;\,\alpha_s)\right)\sqrt{f_c}\,A_c + V_w\right]\]</div>
+<div class="math notranslate nohighlight">
+\[V_w = \rho_w\, b_w\, z\, f_{yw}\]</div>
+<p><strong>Μονάδες ΚΑΝ.ΕΠΕ.:</strong> MN και m, με <span class="math notranslate nohighlight">\(f_c\)</span> σε MPa (άρα <span class="math notranslate nohighlight">\(A_c\)</span> σε m², <span class="math notranslate nohighlight">\(N\)</span> και <span class="math notranslate nohighlight">\(V_w\)</span> σε MN, και η <span class="math notranslate nohighlight">\(V_R\)</span>
+σε MN). <span class="math notranslate nohighlight">\(x\)</span> είναι το ύψος της θλιβόμενης ζώνης στη διαρροή, <span class="math notranslate nohighlight">\(N\)</span> θετική για θλίψη (μηδενική για
+εφελκυσμό), <span class="math notranslate nohighlight">\(A_c = b_w d\)</span> και <span class="math notranslate nohighlight">\(z = d - d'\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Vwcalc</span><span class="p">(</span><span class="n">ρw</span><span class="p">,</span> <span class="n">bw</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">fyw</span><span class="p">):</span>
+    <span class="c1"># (Γ.2). bw, z [m], fyw [MPa] → Vw [MN]</span>
+    <span class="k">return</span> <span class="n">ρw</span> <span class="o">*</span> <span class="n">bw</span> <span class="o">*</span> <span class="n">z</span> <span class="o">*</span> <span class="n">fyw</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">VR_terms</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">):</span>
+    <span class="c1"># Οι δύο όροι της (Γ.1) [MN]: P1 = (h-x)/(2Ls)·min(N; 0.55Ac·fc) και P3 = [ ... ]</span>
+    <span class="c1"># h, x, Ls [m], N [MN], Ac [m²], fc [MPa], Vw [MN]</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">P1</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">Ls</span><span class="p">)</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">0.55</span> <span class="o">*</span> <span class="n">Ac</span> <span class="o">*</span> <span class="n">fc</span><span class="p">)</span>
+    <span class="n">P3</span> <span class="o">=</span> <span class="mf">0.16</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">ρtot</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">0.16</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">αs</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">fc</span><span class="p">)</span> <span class="o">*</span> <span class="n">Ac</span> <span class="o">+</span> <span class="n">Vw</span>
+    <span class="k">return</span> <span class="n">P1</span><span class="p">,</span> <span class="n">P3</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">VRcalc</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">μθpl</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">):</span>
+    <span class="c1"># (Γ.1) σε MN και m (fc σε MPa) → VR [MN]</span>
+    <span class="n">P1</span><span class="p">,</span> <span class="n">P3</span> <span class="o">=</span> <span class="n">VR_terms</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">μθpl</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))</span> <span class="o">*</span> <span class="n">P3</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="id13">
+<h1>Αποτελέσματα<a class="headerlink" href="#id13" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">αs</span> <span class="o">=</span> <span class="n">Ls</span> <span class="o">/</span> <span class="n">h</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Λόγος διάτμησης: αs = Ls/h = </span><span class="si">{</span><span class="n">αs</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Λόγος διάτμησης: αs = Ls/h = 4.21
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id14">
+<h2>Εμβαδά οπλισμού<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">As</span> <span class="o">=</span> <span class="n">As_for_n_Φ</span><span class="p">(</span><span class="n">nL</span><span class="p">,</span> <span class="n">ΦL</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Εμβαδό του εφελκυόμενου οπλισμού: As = </span><span class="si">{</span><span class="n">As</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">As</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+
+<span class="n">As2</span> <span class="o">=</span> <span class="n">As_for_n_Φ</span><span class="p">(</span><span class="n">nL2</span><span class="p">,</span> <span class="n">ΦL2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Εμβαδό του θλιβόμενου οπλισμού: As2 = </span><span class="si">{</span><span class="n">As2</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">As2</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+
+<span class="n">Asv</span> <span class="o">=</span> <span class="n">As_for_n_Φ</span><span class="p">(</span><span class="n">nLv</span><span class="p">,</span> <span class="n">ΦLv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Εμβαδό του ενδιάμεσου οπλισμού: Asv = </span><span class="si">{</span><span class="n">Asv</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Asv</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+
+<span class="n">Asd</span> <span class="o">=</span> <span class="n">As_for_n_Φ</span><span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">Φd</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Εμβαδό του δισδιαγώνιου οπλισμού: Asd = </span><span class="si">{</span><span class="n">Asd</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Asd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+
+<span class="n">Ash</span> <span class="o">=</span> <span class="n">As_for_n_Φ</span><span class="p">(</span><span class="n">nw</span><span class="p">,</span> <span class="n">Φw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Εμβαδό του εγκάρσιου οπλισμού: Ash = </span><span class="si">{</span><span class="n">Ash</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Ash</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+
+<span class="n">Astot</span> <span class="o">=</span> <span class="n">As</span> <span class="o">+</span> <span class="n">As2</span> <span class="o">+</span> <span class="n">Asv</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Συνολικό εμβαδό του διαμήκους οπλισμού: Astot = </span><span class="si">{</span><span class="n">Astot</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> m² = </span><span class="si">{</span><span class="mf">1e4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Astot</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> cm²'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Εμβαδό του εφελκυόμενου οπλισμού: As = 0.001272 m² = 12.72 cm²
+Εμβαδό του θλιβόμενου οπλισμού: As2 = 0.000763 m² = 7.63 cm²
+Εμβαδό του ενδιάμεσου οπλισμού: Asv = 0.000000 m² = 0.00 cm²
+Εμβαδό του δισδιαγώνιου οπλισμού: Asd = 0.000000 m² = 0.00 cm²
+Εμβαδό του εγκάρσιου οπλισμού: Ash = 0.000101 m² = 1.01 cm²
+Συνολικό εμβαδό του διαμήκους οπλισμού: Astot = 0.002036 m² = 20.36 cm²
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id15">
+<h2>Γεωμετρικά στοιχεία<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d1</span> <span class="o">=</span> <span class="n">d1calc</span><span class="p">(</span><span class="n">cnom</span><span class="p">,</span> <span class="n">ΦL</span><span class="p">,</span> <span class="n">Φw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Απόσταση του εφελκυόμενου οπλισμού από την ακραία ίνα: d1 = </span><span class="si">{</span><span class="n">d1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+
+<span class="n">d2</span> <span class="o">=</span> <span class="n">d1calc</span><span class="p">(</span><span class="n">cnom</span><span class="p">,</span> <span class="n">ΦL2</span><span class="p">,</span> <span class="n">Φw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Απόσταση του θλιβόμενου οπλισμού από την ακραία ίνα: d' = d2 = </span><span class="si">{</span><span class="n">d2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">h</span> <span class="o">-</span> <span class="n">d1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Στατικό ύψος: d = </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+
+<span class="n">δ2</span> <span class="o">=</span> <span class="n">d2</span> <span class="o">/</span> <span class="n">d</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Λόγος δ' = d'/d = </span><span class="si">{</span><span class="n">δ2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">z</span> <span class="o">=</span> <span class="n">d</span> <span class="o">-</span> <span class="n">d2</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Μοχλοβραχίονας εσωτερικών δυνάμεων: z = d - d' = </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+
+<span class="n">sh</span> <span class="o">=</span> <span class="n">s</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Απόσταση των συνδετήρων: sh = </span><span class="si">{</span><span class="n">sh</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Παρατήρηση: ως sh λαμβάνεται η αξονική απόσταση των συνδετήρων (Σχόλια §7.2.4.1, σελ. 7-14).'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Σε εκδόσεις του ΚΑΝ.ΕΠΕ. πριν το 2017 ήταν η καθαρή απόσταση s - Φw.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Απόσταση του εφελκυόμενου οπλισμού από την ακραία ίνα: d1 = 0.047 m
+Απόσταση του θλιβόμενου οπλισμού από την ακραία ίνα: d' = d2 = 0.047 m
+Στατικό ύψος: d = 0.553 m
+Λόγος δ' = d'/d = 0.085
+Μοχλοβραχίονας εσωτερικών δυνάμεων: z = d - d' = 0.506 m
+Απόσταση των συνδετήρων: sh = 0.150 m
+Παρατήρηση: ως sh λαμβάνεται η αξονική απόσταση των συνδετήρων (Σχόλια §7.2.4.1, σελ. 7-14).
+Σε εκδόσεις του ΚΑΝ.ΕΠΕ. πριν το 2017 ήταν η καθαρή απόσταση s - Φw.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id16">
+<h2>Ποσοστά οπλισμού<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ρ</span> <span class="o">=</span> <span class="n">ρcalc</span><span class="p">(</span><span class="n">As</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">ω</span> <span class="o">=</span> <span class="n">ωcalc</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ποσοστό του εφελκυόμενου οπλισμού: ρ = </span><span class="si">{</span><span class="n">ρ</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Μηχανικό ποσοστό του εφελκυόμενου οπλισμού: ω = </span><span class="si">{</span><span class="n">ω</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">ρ2</span> <span class="o">=</span> <span class="n">ρcalc</span><span class="p">(</span><span class="n">As2</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">ω2</span> <span class="o">=</span> <span class="n">ωcalc</span><span class="p">(</span><span class="n">ρ2</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ποσοστό του θλιβόμενου οπλισμού: ρ' = ρ2 = </span><span class="si">{</span><span class="n">ρ2</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Μηχανικό ποσοστό του θλιβόμενου οπλισμού: ω' = ω2 = </span><span class="si">{</span><span class="n">ω2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">ρv</span> <span class="o">=</span> <span class="n">ρcalc</span><span class="p">(</span><span class="n">Asv</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">ωv</span> <span class="o">=</span> <span class="n">ωcalc</span><span class="p">(</span><span class="n">ρv</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ποσοστό του ενδιάμεσου οπλισμού: ρv = </span><span class="si">{</span><span class="n">ρv</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Μηχανικό ποσοστό του ενδιάμεσου οπλισμού: ωv = </span><span class="si">{</span><span class="n">ωv</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">ρtot</span> <span class="o">=</span> <span class="n">ρ</span> <span class="o">+</span> <span class="n">ρ2</span> <span class="o">+</span> <span class="n">ρv</span>
+<span class="n">ωtot</span> <span class="o">=</span> <span class="n">ω</span> <span class="o">+</span> <span class="n">ω2</span> <span class="o">+</span> <span class="n">ωv</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Συνολικό ποσοστό του διαμήκους οπλισμού: ρtot = </span><span class="si">{</span><span class="n">ρtot</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Συνολικό μηχανικό ποσοστό του διαμήκους οπλισμού: ωtot = </span><span class="si">{</span><span class="n">ωtot</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">ρd</span> <span class="o">=</span> <span class="n">ρcalc</span><span class="p">(</span><span class="n">Asd</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ποσοστό του δισδιαγώνιου οπλισμού: ρd = </span><span class="si">{</span><span class="n">ρd</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">ρs</span> <span class="o">=</span> <span class="n">ρscalc</span><span class="p">(</span><span class="n">Ash</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">sh</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ποσοστό του εγκάρσιου οπλισμού: ρs = Ash/(b·sh) = </span><span class="si">{</span><span class="n">ρs</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Με sh = s ταυτίζεται με το ρw = Asw/(b·s·sinα) του EC2 για κατακόρυφους συνδετήρες.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ποσοστό του εφελκυόμενου οπλισμού: ρ = 0.00920
+Μηχανικό ποσοστό του εφελκυόμενου οπλισμού: ω = 0.288
+
+Ποσοστό του θλιβόμενου οπλισμού: ρ' = ρ2 = 0.00552
+Μηχανικό ποσοστό του θλιβόμενου οπλισμού: ω' = ω2 = 0.173
+
+Ποσοστό του ενδιάμεσου οπλισμού: ρv = 0.00000
+Μηχανικό ποσοστό του ενδιάμεσου οπλισμού: ωv = 0.000
+
+Συνολικό ποσοστό του διαμήκους οπλισμού: ρtot = 0.01473
+Συνολικό μηχανικό ποσοστό του διαμήκους οπλισμού: ωtot = 0.460
+
+Ποσοστό του δισδιαγώνιου οπλισμού: ρd = 0.00000
+
+Ποσοστό του εγκάρσιου οπλισμού: ρs = Ash/(b·sh) = 0.00268
+Με sh = s ταυτίζεται με το ρw = Asw/(b·s·sinα) του EC2 για κατακόρυφους συνδετήρες.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id17">
+<h2>Καμπυλότητα και ροπή διαρροής<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">α</span> <span class="o">=</span> <span class="n">Es</span> <span class="o">/</span> <span class="n">Ec</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'α = Es/Ec = </span><span class="si">{</span><span class="n">α</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>α = Es/Ec = 7.905
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id18">
+<h3>Διαρροή του εφελκυόμενου οπλισμού<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A_steel</span><span class="p">,</span> <span class="n">B_steel</span><span class="p">,</span> <span class="n">ξy_steel</span><span class="p">,</span> <span class="n">φy_steel</span> <span class="o">=</span> <span class="n">yield_steel</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'A = </span><span class="si">{</span><span class="n">A_steel</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'B = </span><span class="si">{</span><span class="n">B_steel</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ξy = </span><span class="si">{</span><span class="n">ξy_steel</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(1/r)y = </span><span class="si">{</span><span class="n">φy_steel</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> m⁻¹'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A = 0.01473
+B = 0.00967
+ξy = 0.292
+(1/r)y = 0.00638 m⁻¹
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id19">
+<h3>Μη γραμμικότητα των παραμορφώσεων του θλιβόμενου σκυροδέματος<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A_conc</span><span class="p">,</span> <span class="n">B_conc</span><span class="p">,</span> <span class="n">ξy_conc</span><span class="p">,</span> <span class="n">φy_conc</span> <span class="o">=</span> <span class="n">yield_concrete</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'A = </span><span class="si">{</span><span class="n">A_conc</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'B = </span><span class="si">{</span><span class="n">B_conc</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ξy = </span><span class="si">{</span><span class="n">ξy_conc</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(1/r)y = </span><span class="si">{</span><span class="n">φy_conc</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> m⁻¹'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A = 0.01473
+B = 0.00967
+ξy = 0.292
+(1/r)y = 0.00706 m⁻¹
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id20">
+<h3>Τελικές τιμές στη διαρροή<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<p>Λαμβάνεται η μικρότερη καμπυλότητα.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">φy_steel</span> <span class="o">&lt;=</span> <span class="n">φy_conc</span><span class="p">:</span>
+    <span class="n">ξy</span><span class="p">,</span> <span class="n">φy</span> <span class="o">=</span> <span class="n">ξy_steel</span><span class="p">,</span> <span class="n">φy_steel</span>
+    <span class="n">verdict</span> <span class="o">=</span> <span class="s1">'του χάλυβα'</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">ξy</span><span class="p">,</span> <span class="n">φy</span> <span class="o">=</span> <span class="n">ξy_conc</span><span class="p">,</span> <span class="n">φy_conc</span>
+    <span class="n">verdict</span> <span class="o">=</span> <span class="s1">'του σκυροδέματος (μη γραμμικότητα των παραμορφώσεων του θλιβόμενου σκυροδέματος)'</span>
+
+<span class="n">My</span> <span class="o">=</span> <span class="n">Mycalc</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">φy</span><span class="p">,</span> <span class="n">ξy</span><span class="p">,</span> <span class="n">δ2</span><span class="p">,</span> <span class="n">ρ</span><span class="p">,</span> <span class="n">ρ2</span><span class="p">,</span> <span class="n">ρv</span><span class="p">,</span> <span class="n">Es</span><span class="p">,</span> <span class="n">Ec</span><span class="p">)</span>
+<span class="n">xy</span> <span class="o">=</span> <span class="n">ξy</span> <span class="o">*</span> <span class="n">d</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Προηγείται η διαρροή </span><span class="si">{</span><span class="n">verdict</span><span class="si">}</span><span class="s1">, οπότε τελικά:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ξy = </span><span class="si">{</span><span class="n">ξy</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'xy = ξy·d = </span><span class="si">{</span><span class="n">xy</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m (ύψος της θλιβόμενης ζώνης στη διαρροή)'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(1/r)y = </span><span class="si">{</span><span class="n">φy</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> m⁻¹'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'My = </span><span class="si">{</span><span class="n">My</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kNm'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Προηγείται η διαρροή του χάλυβα, οπότε τελικά:
+ξy = 0.292
+xy = ξy·d = 0.161 m (ύψος της θλιβόμενης ζώνης στη διαρροή)
+(1/r)y = 0.00638 m⁻¹
+My = 318.36 kNm
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id21">
+<h2>Στροφή χορδής στη διαρροή<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<section id="v">
+<h3>Τέμνουσα λοξής ρηγμάτωσης – συντελεστής αv<a class="headerlink" href="#v" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">VRc</span> <span class="o">=</span> <span class="n">VRccalc</span><span class="p">(</span><span class="n">ρ</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">b</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">VMu</span> <span class="o">=</span> <span class="n">My</span> <span class="o">/</span> <span class="n">Ls</span>
+<span class="n">αv</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">VRc</span> <span class="o">&lt;</span> <span class="n">VMu</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VR,c = </span><span class="si">{</span><span class="n">VRc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VMu = My/Ls = </span><span class="si">{</span><span class="n">VMu</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VR,c </span><span class="si">{</span><span class="s2">"&lt;"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">αv</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">"&gt;"</span><span class="si">}</span><span class="s1"> VMu, άρα αv = </span><span class="si">{</span><span class="n">αv</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>VR,c = 97.68 kN
+VMu = My/Ls = 126.08 kN
+VR,c &lt; VMu, άρα αv = 1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="y">
+<h3>Υπολογισμός της θy<a class="headerlink" href="#y" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">θy</span> <span class="o">=</span> <span class="n">θycalc</span><span class="p">(</span><span class="n">φy</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">αv</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">ΦL</span><span class="p">,</span> <span class="n">fy</span><span class="p">,</span> <span class="n">fc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θy = </span><span class="si">{</span><span class="n">θy</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>θy = 0.0101
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id22">
+<h2>Στροφή χορδής στην αστοχία<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ν</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">fc</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ν = N/(b·h·fc) = </span><span class="si">{</span><span class="n">ν</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">edge</span> <span class="o">=</span> <span class="n">cnom</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">Φw</span>
+<span class="n">bo</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">edge</span>
+<span class="n">ho</span> <span class="o">=</span> <span class="n">h</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">edge</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'bo = </span><span class="si">{</span><span class="n">bo</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ho = </span><span class="si">{</span><span class="n">ho</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">ho</span> <span class="o">/</span> <span class="n">bo</span> <span class="o">&gt;</span> <span class="mf">2.0</span><span class="p">:</span>
+    <span class="n">ho</span> <span class="o">=</span> <span class="n">xy</span> <span class="o">-</span> <span class="n">edge</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ho/bo = </span><span class="si">{</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">edge</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bo</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> &gt; 2: χρησιμοποιείται, αντί του ho, το ύψος της θλιβόμενης'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'ζώνης εντός του περισφιγμένου πυρήνα (Σχόλια §7.2.4.1)'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ho = xy - (cnom + 0.5Φw) = </span><span class="si">{</span><span class="n">ho</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m'</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">bi</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">bi_used</span> <span class="o">=</span> <span class="p">[</span><span class="n">bo</span><span class="p">,</span> <span class="n">ho</span><span class="p">,</span> <span class="n">bo</span><span class="p">,</span> <span class="n">ho</span><span class="p">]</span>          <span class="c1"># μόνο οι 4 γωνιακές ράβδοι</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">bi_used</span> <span class="o">=</span> <span class="n">bi</span>
+<span class="n">Σbi2</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">bi_used</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Σbi² = </span><span class="si">{</span><span class="n">Σbi2</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> m²'</span><span class="p">)</span>
+
+<span class="n">απερ</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">αcalc</span><span class="p">(</span><span class="n">sh</span><span class="p">,</span> <span class="n">bo</span><span class="p">,</span> <span class="n">ho</span><span class="p">,</span> <span class="n">Σbi2</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Συντελεστής αποδοτικότητας της περίσφιγξης: α = </span><span class="si">{</span><span class="n">απερ</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">θum</span> <span class="o">=</span> <span class="n">θumcalc</span><span class="p">(</span><span class="n">ν</span><span class="p">,</span> <span class="n">ωtot</span><span class="p">,</span> <span class="n">ω2</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">απερ</span><span class="p">,</span> <span class="n">ρs</span><span class="p">,</span> <span class="n">ρd</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">fyw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θum = </span><span class="si">{</span><span class="n">θum</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ν = N/(b·h·fc) = 0.000
+bo = 0.182 m
+ho = 0.532 m
+ho/bo = 2.92 &gt; 2: χρησιμοποιείται, αντί του ho, το ύψος της θλιβόμενης
+ζώνης εντός του περισφιγμένου πυρήνα (Σχόλια §7.2.4.1)
+ho = xy - (cnom + 0.5Φw) = 0.127 m
+Σbi² = 0.0986 m²
+Συντελεστής αποδοτικότητας της περίσφιγξης: α = 0.0701
+θum = 0.0449
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id23">
+<h3>Αρχικό διάγραμμα Μ-θ (χωρίς τον έλεγχο για τη διάτμηση)<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">θy</span><span class="p">,</span> <span class="n">θum</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">My</span><span class="p">,</span> <span class="n">My</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">θum</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">My</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'M (kNm)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'θ (rad)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Αρχικό διάγραμμα Μ-θ (χωρίς τον έλεγχο για τη διάτμηση)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Αρχική τιμή του δείκτη πλαστιμότητας στροφών: μθ = θum/θy = </span><span class="si">{</span><span class="n">θum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">θy</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/2ab4f227e32dba19f3dbc35f92dc177d5d2bf5b7b2e6b0af70b2912f18330ae4.png" src="../_images/2ab4f227e32dba19f3dbc35f92dc177d5d2bf5b7b2e6b0af70b2912f18330ae4.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Αρχική τιμή του δείκτη πλαστιμότητας στροφών: μθ = θum/θy = 4.42
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id24">
+<h2>Διατμητική αντοχή και σειρά εμφάνισης αστοχιών<a class="headerlink" href="#id24" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Vw</span> <span class="o">=</span> <span class="n">Vwcalc</span><span class="p">(</span><span class="n">ρs</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">fyw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vw = ρw·bw·z·fyw = </span><span class="si">{</span><span class="n">Vw</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> MN = </span><span class="si">{</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Vw</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kN'</span><span class="p">)</span>
+
+<span class="n">Ac</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">d</span>
+<span class="n">VR0</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">VRcalc</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">xy</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ac = b·d = </span><span class="si">{</span><span class="n">Ac</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> m²'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VR (μθpl = 0) = </span><span class="si">{</span><span class="n">VR0</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VMu = </span><span class="si">{</span><span class="n">VMu</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kN'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Vw = ρw·bw·z·fyw = 0.16956 MN = 169.56 kN
+Ac = b·d = 0.138 m²
+VR (μθpl = 0) = 212.12 kN
+VMu = 126.08 kN
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id25">
+<h3>Έλεγχος πρόωρης αστοχίας από διάτμηση<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p>Η ροπή που αντιστοιχεί στη διατμητική αντοχή, <span class="math notranslate nohighlight">\(M = V_R L_s\)</span>, συγκρίνεται για κάθε <span class="math notranslate nohighlight">\(\theta\)</span> με το αρχικό διάγραμμα <span class="math notranslate nohighlight">\(M\)</span>–<span class="math notranslate nohighlight">\(\theta\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">θs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">θum</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<span class="n">VRs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1000</span> <span class="o">*</span> <span class="n">VRcalc</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">xy</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">t</span> <span class="o">/</span> <span class="n">θy</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">θs</span><span class="p">])</span>
+<span class="n">MVRs</span> <span class="o">=</span> <span class="n">VRs</span> <span class="o">*</span> <span class="n">Ls</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">θy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'grey'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Διαρροή'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">θum</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'tab:orange'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Καμπτική αστοχία'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">θum</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'θ (rad)'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">θs</span><span class="p">,</span> <span class="n">VRs</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Τέμνουσα αντοχής VR'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">VRs</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'VR (kN)'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Μείωση της διατμητικής αντοχής'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">θy</span><span class="p">,</span> <span class="n">θum</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">My</span><span class="p">,</span> <span class="n">My</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'tab:brown'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Αρχικό διάγραμμα Μ-θ'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">θs</span><span class="p">,</span> <span class="n">MVRs</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Ροπή της διατμητικής αντοχής VR·Ls'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">MVRs</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">My</span><span class="p">))</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'M (kNm)'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Έλεγχος πρόωρης αστοχίας από διάτμηση'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'lower right'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/06a33791ed5d4735b531b0e8823197c2b2cf2864cfe0d0124bb31e814824aaa9.png" src="../_images/06a33791ed5d4735b531b0e8823197c2b2cf2864cfe0d0124bb31e814824aaa9.png" />
+</div>
+</div>
+</section>
+<section id="id26">
+<h3>Τελικές τιμές<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Αν <span class="math notranslate nohighlight">\(V_R &lt; V_{Mu}\)</span> ήδη πριν τη διαρροή (<span class="math notranslate nohighlight">\(\mu_\theta^{pl} = 0\)</span>), η διαρροή καθορίζεται από τη
+διάτμηση: η ροπή γίνεται <span class="math notranslate nohighlight">\(V_R L_s\)</span> και η <span class="math notranslate nohighlight">\(\theta_y\)</span> πολλαπλασιάζεται επί <span class="math notranslate nohighlight">\(V_R L_s/M_y\)</span> (§7.2.2στ,
+σελ. 7-12). Μετά τη διατμητική αστοχία επιτρέπεται πλαστική στροφή ίση με <span class="math notranslate nohighlight">\(0.4\,\theta_y\)</span>
+(§7.2.4.2α, σελ. 7-20).</p></li>
+<li><p>Αν η <span class="math notranslate nohighlight">\(V_R L_s\)</span> πέφτει κάτω από τη <span class="math notranslate nohighlight">\(M_y\)</span> μετά τη διαρροή, η στροφή αστοχίας λαμβάνεται στο σημείο
+τομής των δύο καμπυλών (§7.2.4.2β). Από την (Γ.1), με <span class="math notranslate nohighlight">\(V_R = P_1 + (1 - 0.05\,\mu)\,P_3\)</span>, η τομή
+με <span class="math notranslate nohighlight">\(V_{Mu}\)</span> είναι στο <span class="math notranslate nohighlight">\(\mu^* = (V_R(0) - V_{Mu})/(0.05\,P_3)\)</span> και <span class="math notranslate nohighlight">\(\theta = \theta_y(1 + \mu^*)\)</span>.</p></li>
+<li><p>Αλλιώς προηγείται η καμπτική αστοχία και οι τιμές δεν αλλάζουν.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">P1</span><span class="p">,</span> <span class="n">P3</span> <span class="o">=</span> <span class="n">VR_terms</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">xy</span><span class="p">,</span> <span class="n">Ls</span><span class="p">,</span> <span class="n">N</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">Ac</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ρtot</span><span class="p">,</span> <span class="n">αs</span><span class="p">,</span> <span class="n">Vw</span><span class="p">)</span>     <span class="c1"># [MN]</span>
+
+<span class="n">My_fin</span><span class="p">,</span> <span class="n">θy_fin</span><span class="p">,</span> <span class="n">θu_fin</span> <span class="o">=</span> <span class="n">My</span><span class="p">,</span> <span class="n">θy</span><span class="p">,</span> <span class="n">θum</span>
+<span class="k">if</span> <span class="n">VR0</span> <span class="o">&lt;</span> <span class="n">VMu</span><span class="p">:</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="s1">'Η διάτμηση προηγείται της καμπτικής διαρροής'</span>
+    <span class="n">My_fin</span> <span class="o">=</span> <span class="n">VR0</span> <span class="o">*</span> <span class="n">Ls</span>
+    <span class="n">θy_fin</span> <span class="o">=</span> <span class="n">θy</span> <span class="o">*</span> <span class="n">VR0</span> <span class="o">/</span> <span class="n">VMu</span>
+    <span class="n">θu_fin</span> <span class="o">=</span> <span class="n">θy_fin</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">θy</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">μ_star</span> <span class="o">=</span> <span class="p">(</span><span class="n">VR0</span> <span class="o">-</span> <span class="n">VMu</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.05</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">P3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">μ_star</span> <span class="o">&lt;</span> <span class="mf">5.0</span> <span class="ow">and</span> <span class="n">θy</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">μ_star</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">θum</span><span class="p">:</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="s1">'Διατμητική αστοχία μετά τη διαρροή'</span>
+        <span class="n">θu_fin</span> <span class="o">=</span> <span class="n">θy</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">μ_star</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="s1">'Προηγείται η καμπτική αστοχία· οι τιμές δεν αλλάζουν'</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Τελικές τιμές:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'My = Mu = </span><span class="si">{</span><span class="n">My_fin</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kNm'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θy = </span><span class="si">{</span><span class="n">θy_fin</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θu = </span><span class="si">{</span><span class="n">θu_fin</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Προηγείται η καμπτική αστοχία· οι τιμές δεν αλλάζουν
+Τελικές τιμές:
+My = Mu = 318.36 kNm
+θy = 0.0101
+θu = 0.0449
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id27">
+<h2>Τελικό διάγραμμα Μ-θ<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">θy_fin</span><span class="p">,</span> <span class="n">θu_fin</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">My_fin</span><span class="p">,</span> <span class="n">My_fin</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">θu_fin</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">My_fin</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'M (kNm)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'θ (rad)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Τελικό διάγραμμα Μ-θ'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/afe8659ac961e2ec305102c10252a1de3ed6b850800478ce8240bbd7cd8dd9b6.png" src="../_images/afe8659ac961e2ec305102c10252a1de3ed6b850800478ce8240bbd7cd8dd9b6.png" />
+</div>
+</div>
+</section>
+<section id="sap2000">
+<h2>Αποτελέσματα για το SAP2000<a class="headerlink" href="#sap2000" title="Link to this heading">#</a></h2>
+<section id="hinge-property">
+<h3>Ιδιότητες πλαστικής άρθρωσης (<em>Hinge Property</em>)<a class="headerlink" href="#hinge-property" title="Link to this heading">#</a></h3>
+<p>Στο SAP2000 δίνεται μόνο το πλαστικό μέρος της στροφής, <span class="math notranslate nohighlight">\(\theta_{pl} = \theta_u - \theta_y\)</span>, γιατί
+η άρθρωση ενεργοποιείται όταν η ροπή φτάσει τη ροπή διαρροής. Κατά τον ΚΑΝ.ΕΠΕ. (Σχόλια §7.1.2.5, σελ. 7-6)
+στη θεωρητική αστοχία η ροπή πέφτει στο <span class="math notranslate nohighlight">\(0.25\,M_y\)</span> και (παραδοχή) παραμένει σταθερή ως πλαστική στροφή
+<span class="math notranslate nohighlight">\(5\,\theta_{pl}\)</span>.</p>
+<p>Τα κριτήρια αποδοχής (IO, LS, CP) του SAP2000 δεν είναι κριτήρια του ΚΑΝ.ΕΠΕ.· οι έλεγχοι γίνονται
+χωριστά (π.χ. για τη στάθμη Β στα πρωτεύοντα στοιχεία <span class="math notranslate nohighlight">\(0.5\,(\theta_y + \theta_u)/\gamma_{Rd}\)</span>,
+Παρ. 9Α, §4.3, σελ. 9-16).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">θpl</span> <span class="o">=</span> <span class="n">θu_fin</span> <span class="o">-</span> <span class="n">θy_fin</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θpl = θu - θy = </span><span class="si">{</span><span class="n">θpl</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">hinge</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'A'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">My_fin</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="s1">'C'</span><span class="p">,</span> <span class="n">My_fin</span><span class="p">,</span> <span class="n">θpl</span><span class="p">),</span>
+         <span class="p">(</span><span class="s1">'D'</span><span class="p">,</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">My_fin</span><span class="p">,</span> <span class="n">θpl</span><span class="p">),</span>
+         <span class="p">(</span><span class="s1">'E'</span><span class="p">,</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">My_fin</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">θpl</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="s2">"Σημείο"</span><span class="si">:</span><span class="s1">&gt;6</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="s2">"M (kNm)"</span><span class="si">:</span><span class="s1">&gt;10</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="s2">"θ (rad)"</span><span class="si">:</span><span class="s1">&gt;10</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">Mp</span><span class="p">,</span> <span class="n">θp</span> <span class="ow">in</span> <span class="n">hinge</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s1">&gt;6</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">Mp</span><span class="si">:</span><span class="s1">&gt;10.2f</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">θp</span><span class="si">:</span><span class="s1">&gt;10.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>θpl = θu - θy = 0.0347
+
+Σημείο    M (kNm)    θ (rad)
+     A       0.00     0.0000
+     B     318.36     0.0000
+     C     318.36     0.0347
+     D      79.59     0.0347
+     E      79.59     0.1735
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id28">
+<h3>Ενεργός δυσκαμψία – μειωτικός συντελεστής για το SAP2000<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<div class="math notranslate nohighlight">
+\[K = \frac{M_y L_s}{3\,\theta_y}\]</div>
+<p>(§7.2.3, Εξ. (2), σελ. 7-13). <strong>Μονάδες:</strong> συνεπείς· εδώ <span class="math notranslate nohighlight">\(M_y\)</span> σε kNm και <span class="math notranslate nohighlight">\(L_s\)</span> σε m, οπότε <span class="math notranslate nohighlight">\(K\)</span> σε
+kNm². Η ενεργός δυσκαμψία του στοιχείου λαμβάνεται ως ο μέσος όρος των τιμών στα δύο άκρα (και στις
+δύο φορές της κάμψης, αν ο οπλισμός διαφέρει).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">K</span> <span class="o">=</span> <span class="n">My_fin</span> <span class="o">*</span> <span class="n">Ls</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">θy_fin</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'K = My·Ls/(3θy) = </span><span class="si">{</span><span class="n">K</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kNm²'</span><span class="p">)</span>
+
+<span class="n">I</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">12</span>
+<span class="n">K0</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">Ec</span> <span class="o">*</span> <span class="n">I</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'K0 = Ec·I = </span><span class="si">{</span><span class="n">K0</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kNm²'</span><span class="p">)</span>
+
+<span class="n">ModFactor</span> <span class="o">=</span> <span class="n">K</span> <span class="o">/</span> <span class="n">K0</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Μειωτικός συντελεστής για το SAP2000: K/K0 = </span><span class="si">{</span><span class="n">ModFactor</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>K = My·Ls/(3θy) = 26421.0 kNm²
+K0 = Ec·I = 113850.0 kNm²
+Μειωτικός συντελεστής για το SAP2000: K/K0 = 0.232
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id29">
+<h2>Θετικές ροπές<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<p>Για τις θετικές ροπές (εφελκυσμός του κάτω οπλισμού) αλλάξτε στα δεδομένα χρήστη
+<code class="docutils literal notranslate"><span class="pre">nL</span> <span class="pre">=</span> <span class="pre">3</span></code> και <code class="docutils literal notranslate"><span class="pre">nL2</span> <span class="pre">=</span> <span class="pre">5</span></code> και εκτελέστε ξανά όλα τα κελιά (<em>Run All</em>). Προκύπτουν οι τιμές των
+σημειώσεων:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Μέγεθος</p></th>
+<th class="head text-right"><p>Τιμή</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(M_y\)</span></p></td>
+<td class="text-right"><p>194.89 kNm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(V_{R,c}\)</span></p></td>
+<td class="text-right"><p>82.38 kN <span class="math notranslate nohighlight">\(&gt; V_{Mu} = 77.18\)</span> kN, άρα <span class="math notranslate nohighlight">\(a_V = 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\theta_y\)</span></p></td>
+<td class="text-right"><p>0.0084</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\theta_u\)</span></p></td>
+<td class="text-right"><p>0.0556</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\theta_{pl}\)</span></p></td>
+<td class="text-right"><p>0.0472</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td class="text-right"><p>19509.0 kNm²</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(K/K_0\)</span></p></td>
+<td class="text-right"><p>0.171</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./repairs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../rc3/columns_shear_reinforcement.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Παράδειγμα διαστασιολόγησης υποστυλώματος σε διάτμηση</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="moment_rotation_columns_kanepe2022.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: υποστύλωμα</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Δεδομένα παραδείγματος</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Διαστάσεις της διατομής</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Υλικά (μέσες τιμές)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Οπλισμός</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Αξονική δύναμη και μήκος διάτμησης</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Δεδομένα χρήστη</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Συναρτήσεις για τα γεωμετρικά στοιχεία και τα ποσοστά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Συναρτήσεις για την καμπυλότητα και τη ροπή διαρροής</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Συναρτήσεις για τη στροφή χορδής στη διαρροή</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Συναρτήσεις για τη στροφή χορδής στην αστοχία</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Συναρτήσεις για τη διατμητική αντοχή</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Αποτελέσματα</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Εμβαδά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Γεωμετρικά στοιχεία</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Ποσοστά οπλισμού</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Καμπυλότητα και ροπή διαρροής</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Διαρροή του εφελκυόμενου οπλισμού</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Μη γραμμικότητα των παραμορφώσεων του θλιβόμενου σκυροδέματος</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Τελικές τιμές στη διαρροή</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Στροφή χορδής στη διαρροή</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#v">Τέμνουσα λοξής ρηγμάτωσης – συντελεστής αv</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#y">Υπολογισμός της θy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Στροφή χορδής στην αστοχία</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Αρχικό διάγραμμα Μ-θ (χωρίς τον έλεγχο για τη διάτμηση)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Διατμητική αντοχή και σειρά εμφάνισης αστοχιών</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Έλεγχος πρόωρης αστοχίας από διάτμηση</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Τελικές τιμές</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Τελικό διάγραμμα Μ-θ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sap2000">Αποτελέσματα για το SAP2000</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hinge-property">Ιδιότητες πλαστικής άρθρωσης (<em>Hinge Property</em>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Ενεργός δυσκαμψία – μειωτικός συντελεστής για το SAP2000</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Θετικές ροπές</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By gp
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

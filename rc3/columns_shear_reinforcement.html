@@ -16,43 +16,46 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -60,40 +63,37 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'rc3/columns_shear_reinforcement';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ." href="../repairs/moment_rotation_beams.html" />
+    <link rel="next" title="Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός" href="../repairs/moment_rotation_beams_kanepe2022.html" />
     <link rel="prev" title="Παράδειγμα διαστασιολόγησης δοκού σε διάτμηση" href="../rc2/shear/beams_shear_reinforcement.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -101,7 +101,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,15 +108,59 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -126,7 +169,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -156,21 +200,17 @@
     
     
     <img src="../_static/logo_civil.png" class="logo__image only-light" alt="Structural courses jupyter book - Home"/>
-    <script>document.write(`<img src="../_static/logo_civil.png" class="logo__image only-dark" alt="Structural courses jupyter book - Home"/>`);</script>
+    <img src="../_static/logo_civil.png" class="logo__image only-dark pst-js-only" alt="Structural courses jupyter book - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -255,6 +295,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Επισκευές &amp; ενισχύσεις</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../repairs/moment_rotation_beams_kanepe2022.html">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../repairs/moment_rotation_columns_kanepe2022.html">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: υποστύλωμα</a></li>
+
 <li class="toctree-l1"><a class="reference internal" href="../repairs/moment_rotation_beams.html">Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ.</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="../repairs/moment_rotation_columns.html">Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ.</a></li>
@@ -281,9 +325,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -461,7 +510,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -475,25 +524,17 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -515,7 +556,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Εισαγωγή δεδομένων</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Επιλογή τύπου συνδετήρων</a></li>
 </ul>
@@ -560,7 +601,7 @@ document.write(`
 <span class="n">hc</span> <span class="o">=</span> <span class="mf">1.00</span>              <span class="c1"># [m]     Το ύψος της διατομής του υποστυλώματος</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="mf">5.30</span>              <span class="c1"># [m]     Το καθαρό ύψος του υποστυλώματος (ορόφου)</span>
 <span class="n">cnom</span> <span class="o">=</span> <span class="mf">0.015</span>           <span class="c1"># [m]     Η ονομαστική τιμή της επικάλυψης</span>
-<span class="n">d1</span> <span class="o">=</span> <span class="mf">0.032</span>             <span class="c1"># [m]     H &quot;επικάλυψη&quot; μέχρι το κέντρο βάρους του εφελκυόμενου οπλισμού</span>
+<span class="n">d1</span> <span class="o">=</span> <span class="mf">0.032</span>             <span class="c1"># [m]     H "επικάλυψη" μέχρι το κέντρο βάρους του εφελκυόμενου οπλισμού</span>
 <span class="n">Vsd</span> <span class="o">=</span> <span class="mf">263.45</span>           <span class="c1"># [kN]    Η τιμή της τέμνουσας στη στήριξη που εξετάζεται.</span>
 <span class="n">Vsd_παρ</span> <span class="o">=</span> <span class="n">Vsd</span>          <span class="c1"># [kN]    Η τιμή της τέμνουσας στην παρειά. Στα υποστυλώματα η τέμνουσα παραμένει σταθερή</span>
 <span class="n">Vsd_d</span> <span class="o">=</span> <span class="n">Vsd</span>            <span class="c1"># [kN]    Η τιμή της τέμνουσας σε απόσταση d από την παρειά. Στα υποστυλώματα η τέμνουσα παραμένει σταθερή</span>
@@ -571,7 +612,7 @@ document.write(`
 <span class="n">α</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span>          <span class="c1"># Η γωνία των συνδετήρων με τον άξονα του δομικού στοιχείου. Λαμβάνεται π/2 = 90μοίρες</span>
 <span class="n">fck</span> <span class="o">=</span> <span class="mf">20.0</span>             <span class="c1"># [MPa]   Η χαρακτηριστική τιμή της θλιπτικής αντοχής του σκυροδέματος</span>
 <span class="n">fyk</span> <span class="o">=</span> <span class="mf">500.0</span>            <span class="c1"># [MPa]   Η χαρακτηριστική τιμή για το όριο διαρροής του χάλυβα</span>
-<span class="n">DC</span> <span class="o">=</span> <span class="s1">&#39;M&#39;</span>               <span class="c1"># Κατηγορία πλαστιμότητας. &#39;M&#39; για μέση, &#39;H&#39; για υψηλή (λατινικοί χαρακτήρες)</span>
+<span class="n">DC</span> <span class="o">=</span> <span class="s1">'M'</span>               <span class="c1"># Κατηγορία πλαστιμότητας. 'M' για μέση, 'H' για υψηλή (λατινικοί χαρακτήρες)</span>
 <span class="n">Asl</span> <span class="o">=</span> <span class="mf">15.27</span>            <span class="c1"># [cm2]   Το εμβαδό του διαμήκους εφελκυόμενου οπλισμού στη θέση που εξετάζεται. Λαμβάνεται της μίας κύριας παρειάς</span>
 <span class="n">ΦLmin</span> <span class="o">=</span> <span class="mi">16</span>             <span class="c1"># [mm]    Η ελάχιστη διάμετρος των διαμήκων ράβδων στη διατομή </span>
 <span class="n">NEd</span> <span class="o">=</span> <span class="mf">230.00</span>           <span class="c1"># [kN]    Το αξονικό φορτίο που ασκείται στη διατομή που ελέγχεται. Η θλίψη με θετικό πρόσημο.</span>
@@ -601,8 +642,8 @@ document.write(`
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fcd</span> <span class="o">=</span> <span class="n">fck</span><span class="o">/</span><span class="mf">1.5</span>
 <span class="n">fyd</span> <span class="o">=</span> <span class="n">fyk</span><span class="o">/</span><span class="mf">1.15</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;fcd = </span><span class="si">{</span><span class="n">fcd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">MPa&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;fyd = </span><span class="si">{</span><span class="n">fyd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">MPa&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'fcd = </span><span class="si">{</span><span class="n">fcd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">MPa'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'fyd = </span><span class="si">{</span><span class="n">fyd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">MPa'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -618,24 +659,24 @@ fyd = 434.78MPa
 <h3>Υπολογισμός τεμνουσών στις χαρακτηριστικές θέσεις<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">DC</span><span class="o">==</span><span class="s1">&#39;M&#39;</span><span class="p">:</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">DC</span><span class="o">==</span><span class="s1">'M'</span><span class="p">:</span>
     <span class="n">lcr</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">hc</span><span class="p">,</span> <span class="n">lc</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">DC</span><span class="o">==</span><span class="s1">&#39;H&#39;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">DC</span><span class="o">==</span><span class="s1">'H'</span><span class="p">:</span>
     <span class="n">lcr</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">hc</span><span class="p">,</span> <span class="n">lc</span><span class="o">/</span><span class="mi">6</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Λάθος στην εισαγωγή της κατηγορίας πλαστιμότητας&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Λάθος στην εισαγωγή της κατηγορίας πλαστιμότητας'</span><span class="p">)</span>
 
 <span class="n">d</span> <span class="o">=</span> <span class="n">hc</span> <span class="o">-</span> <span class="n">d1</span>
 <span class="c1"># Vsd_παρ = Vsd - p * hυπ/2</span>
 <span class="c1"># Vsd_d = Vsd - p * (hυπ/2 + d)</span>
 <span class="c1"># Vsd_lcr = Vsd - p * (hυπ/2 + lcr)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Το κρίσιμο ύψος του υποστυλώματος είναι lcr=</span><span class="si">{</span><span class="n">lcr</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">m&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Το στατικό ύψος του υποστυλώματος είναι d=</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">m&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Το κρίσιμο ύψος του υποστυλώματος είναι lcr=</span><span class="si">{</span><span class="n">lcr</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">m'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Το στατικό ύψος του υποστυλώματος είναι d=</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">m'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Η τέμνουσα στην παρειά είναι Vsd_παρ=</span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Η τέμνουσα σε απόσταση d από την παρειά είναι Vsd_d=</span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Η τέμνουσα σε απόσταση lcr από την παρειά είναι Vsd_lcr=</span><span class="si">{</span><span class="n">Vsd_lcr</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Η τέμνουσα στην παρειά είναι Vsd_παρ=</span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Η τέμνουσα σε απόσταση d από την παρειά είναι Vsd_d=</span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Η τέμνουσα σε απόσταση lcr από την παρειά είναι Vsd_lcr=</span><span class="si">{</span><span class="n">Vsd_lcr</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -701,25 +742,25 @@ fyd = 434.78MPa
 
 <span class="n">VRdc</span> <span class="o">=</span> <span class="mf">.001</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">VRdc1</span><span class="p">,</span> <span class="n">VRdc2</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ρl = </span><span class="si">{</span><span class="n">ρl</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;k = </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;σcp = </span><span class="si">{</span><span class="n">_σcp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ρl = </span><span class="si">{</span><span class="n">ρl</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'k = </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'σcp = </span><span class="si">{</span><span class="n">_σcp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;vmin = </span><span class="si">{</span><span class="n">vmin</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'vmin = </span><span class="si">{</span><span class="n">vmin</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VRdc1 = </span><span class="si">{</span><span class="n">VRdc1</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdc1</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VRdc2 = </span><span class="si">{</span><span class="n">VRdc2</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdc2</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VRdc1 = </span><span class="si">{</span><span class="n">VRdc1</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdc1</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VRdc2 = </span><span class="si">{</span><span class="n">VRdc2</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdc2</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
 
 
 <span class="k">if</span> <span class="n">Vsd_d</span> <span class="o">&lt;</span> <span class="n">VRdc</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Vsd_d = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &lt; VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Ο έλεγχος ικανοποιείται και δεν απαιτείται οπλισμός διάτμησης. Θα τοποθετηθεί ο ελάχιστος&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vsd_d = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &lt; VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Ο έλεγχος ικανοποιείται και δεν απαιτείται οπλισμός διάτμησης. Θα τοποθετηθεί ο ελάχιστος'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Vsd_d = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &gt; VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Ο έλεγχος δεν ικανοποιείται και απαιτείται οπλισμός διάτμησης.&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vsd_d = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &gt; VRdc = </span><span class="si">{</span><span class="n">VRdc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Ο έλεγχος δεν ικανοποιείται και απαιτείται οπλισμός διάτμησης.'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -778,23 +819,23 @@ Vsd_d = 263.45kN &gt; VRdc = 167.93kN
 
 <span class="n">VRdmax</span> <span class="o">=</span> <span class="n">αcw</span> <span class="o">*</span> <span class="n">_bc</span> <span class="o">*</span> <span class="n">z</span> <span class="o">*</span> <span class="n">v1</span> <span class="o">*</span> <span class="n">_fcd</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">θ</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">θ</span><span class="p">))</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;αcw = </span><span class="si">{</span><span class="n">αcw</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;z = </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;v1 = </span><span class="si">{</span><span class="n">v1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;θ = </span><span class="si">{</span><span class="n">θ</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">rad = </span><span class="si">{</span><span class="n">θ</span><span class="o">*</span><span class="mf">180.</span><span class="o">/</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> μοίρες&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'αcw = </span><span class="si">{</span><span class="n">αcw</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'z = </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'v1 = </span><span class="si">{</span><span class="n">v1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'θ = </span><span class="si">{</span><span class="n">θ</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">rad = </span><span class="si">{</span><span class="n">θ</span><span class="o">*</span><span class="mf">180.</span><span class="o">/</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> μοίρες'</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdmax</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">VRdmax</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
 
 <span class="n">VRdmax</span> <span class="o">*=</span> <span class="mf">0.001</span> 
 
 <span class="nb">print</span><span class="p">()</span>
 <span class="k">if</span> <span class="n">Vsd_παρ</span> <span class="o">&lt;</span> <span class="n">VRdmax</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Vsd_παρ = </span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &lt; VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Ο έλεγχος ικανοποιείται και δεν απαιτείται αλλαγή διατομής.&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vsd_παρ = </span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &lt; VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Ο έλεγχος ικανοποιείται και δεν απαιτείται αλλαγή διατομής.'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Vsd_παρ = </span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &gt; VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Ο έλεγχος δεν ικανοποιείται και απαιτείται αλλαγή διατομής.&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vsd_παρ = </span><span class="si">{</span><span class="n">Vsd_παρ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN &gt; VRdmax = </span><span class="si">{</span><span class="n">VRdmax</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Ο έλεγχος δεν ικανοποιείται και απαιτείται αλλαγή διατομής.'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -879,37 +920,37 @@ b_o/3\\
 <span class="n">bo</span> <span class="o">=</span> <span class="n">_bc</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">_cnom</span> <span class="o">+</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">Φw</span><span class="p">)</span>
 
 <span class="c1"># Μέγιστη απόσταση βάσει κριτηρίων EC8</span>
-<span class="k">if</span> <span class="n">DC</span> <span class="o">==</span> <span class="s1">&#39;M&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">DC</span> <span class="o">==</span> <span class="s1">'M'</span><span class="p">:</span>
     <span class="n">s_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">bo</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="o">*</span><span class="n">ΦLmin</span><span class="p">,</span> <span class="mi">175</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">DC</span> <span class="o">==</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span>
+<span class="k">elif</span> <span class="n">DC</span> <span class="o">==</span> <span class="s1">'H'</span><span class="p">:</span>
     <span class="n">s_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">bo</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="o">*</span><span class="n">ΦLmin</span><span class="p">,</span> <span class="mi">125</span><span class="p">)</span>
 
 <span class="n">s_final</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">s_shear</span><span class="p">,</span> <span class="n">s_ρwmin</span><span class="p">,</span> <span class="n">s_max</span><span class="p">)</span>
 
 <span class="n">s_top</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">s_final</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span><span class="o">*</span><span class="mi">5</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Asw = </span><span class="si">{</span><span class="n">Asw</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">mm2&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Vsd_d = </span><span class="si">{</span><span class="n">_Vsd_d</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;fywd = </span><span class="si">{</span><span class="n">_fywd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">N/mm2&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;cotθ = </span><span class="si">{</span><span class="n">cotθ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Asw = </span><span class="si">{</span><span class="n">Asw</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">mm2'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Vsd_d = </span><span class="si">{</span><span class="n">_Vsd_d</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">N = </span><span class="si">{</span><span class="n">Vsd_d</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">kN'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'fywd = </span><span class="si">{</span><span class="n">_fywd</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">N/mm2'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'cotθ = </span><span class="si">{</span><span class="n">cotθ</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ρwmin = </span><span class="si">{</span><span class="n">ρwmin</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">. To ελάχιστο ποσοστό του οπλισμού διάτμησης.&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ρwmin = </span><span class="si">{</span><span class="n">ρwmin</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">. To ελάχιστο ποσοστό του οπλισμού διάτμησης.'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_shear = </span><span class="si">{</span><span class="n">s_shear</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει της τιμής της τέμνουσας.&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;ρw = </span><span class="si">{</span><span class="n">ρ_s_shear</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">. To ποσοστό του οπλισμού διάτμησης για την παραπάνω απόσταση.&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_shear = </span><span class="si">{</span><span class="n">s_shear</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει της τιμής της τέμνουσας.'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'ρw = </span><span class="si">{</span><span class="n">ρ_s_shear</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">. To ποσοστό του οπλισμού διάτμησης για την παραπάνω απόσταση.'</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">ρ_s_shear</span><span class="o">&lt;</span><span class="n">ρwmin</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Παρατηρείται ότι: ρw &lt; ρwmin </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Παρατηρείται ότι: ρw &lt; ρwmin </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Παρατηρείται ότι: ρw &gt; ρwmin </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Παρατηρείται ότι: ρw &gt; ρwmin </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;sinα = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">α</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_ρwmin = </span><span class="si">{</span><span class="n">s_ρwmin</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει του ελάχιστου ποσοστού διάτμησης. </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'sinα = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">α</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_ρwmin = </span><span class="si">{</span><span class="n">s_ρwmin</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει του ελάχιστου ποσοστού διάτμησης. </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;bo = </span><span class="si">{</span><span class="n">bo</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η ελάχιστη διάσταση του περισφιγμένου πυρήνα </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_max = </span><span class="si">{</span><span class="n">s_max</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει των κριτηρίων του EC8. </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_final = </span><span class="si">{</span><span class="n">s_final</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση από όλες τις παραπάνω </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_top = </span><span class="si">{</span><span class="n">s_top</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η απόσταση που επιλέγεται με στρογγυλοποίηση ανά 5mm </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Τελικά, τοποθετούνται εντός κρίσιμης περιοχής: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">τμητοι Φ</span><span class="si">{</span><span class="n">Φw</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">s_top</span><span class="si">}</span><span class="s1">mm&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'bo = </span><span class="si">{</span><span class="n">bo</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η ελάχιστη διάσταση του περισφιγμένου πυρήνα </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_max = </span><span class="si">{</span><span class="n">s_max</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει των κριτηρίων του EC8. </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_final = </span><span class="si">{</span><span class="n">s_final</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση από όλες τις παραπάνω </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_top = </span><span class="si">{</span><span class="n">s_top</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η απόσταση που επιλέγεται με στρογγυλοποίηση ανά 5mm </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Τελικά, τοποθετούνται εντός κρίσιμης περιοχής: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">τμητοι Φ</span><span class="si">{</span><span class="n">Φw</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">s_top</span><span class="si">}</span><span class="s1">mm'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -966,12 +1007,12 @@ b_c\\
 
 <span class="n">s_top_ektos</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">s_final_ektos</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span><span class="o">*</span><span class="mi">5</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_shear = </span><span class="si">{</span><span class="n">s_shear_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει της τιμής της τέμνουσας. </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_ρwmin = </span><span class="si">{</span><span class="n">s_ρwmin</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει του ελάχιστου ποσοστού διάτμησης. </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_max = </span><span class="si">{</span><span class="n">s_max_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση (κριτήρια EC2) </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_final = </span><span class="si">{</span><span class="n">s_final_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση από όλες τις παραπάνω </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;s_top = </span><span class="si">{</span><span class="n">s_top_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η απόσταση που επιλέγεται με στρογγυλοποίηση ανά 5mm </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Τελικά, τοποθετούνται εντός κρίσιμης περιοχής: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">τμητοι Φ</span><span class="si">{</span><span class="n">Φw</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">s_top_ektos</span><span class="si">}</span><span class="s1">mm&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_shear = </span><span class="si">{</span><span class="n">s_shear_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει της τιμής της τέμνουσας. </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_ρwmin = </span><span class="si">{</span><span class="n">s_ρwmin</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση βάσει του ελάχιστου ποσοστού διάτμησης. </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_max = </span><span class="si">{</span><span class="n">s_max_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση (κριτήρια EC2) </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_final = </span><span class="si">{</span><span class="n">s_final_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η μέγιστη επιτρεπόμενη απόσταση από όλες τις παραπάνω </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'s_top = </span><span class="si">{</span><span class="n">s_top_ektos</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm. Η απόσταση που επιλέγεται με στρογγυλοποίηση ανά 5mm </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Τελικά, τοποθετούνται εντός κρίσιμης περιοχής: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">τμητοι Φ</span><span class="si">{</span><span class="n">Φw</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">s_top_ektos</span><span class="si">}</span><span class="s1">mm'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1036,11 +1077,11 @@ s_top = 320mm. Η απόσταση που επιλέγεται με στρογγ
       </div>
     </a>
     <a class="right-next"
-       href="../repairs/moment_rotation_beams.html"
+       href="../repairs/moment_rotation_beams_kanepe2022.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Υπολογισμός διαγραμμάτων Μ-θ σύμφωνα με τον ΚΑΝ.ΕΠΕ.</p>
+        <p class="prev-next-title">Διάγραμμα Μ–θ κατά ΚΑΝ.ΕΠΕ. 2022: δοκός</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1051,15 +1092,17 @@ s_top = 320mm. Η απόσταση που επιλέγεται με στρογγ
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Εισαγωγή δεδομένων</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Επιλογή τύπου συνδετήρων</a></li>
 </ul>
@@ -1117,8 +1160,8 @@ By gp
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
