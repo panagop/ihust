@@ -54,6 +54,13 @@ $M_A=-p_{\Delta}\cdot\dfrac{L_{πρ}^2}{2}=-8.0\text{kN/m}\cdot\dfrac{(2.0\text{
 
 Η μέγιστη ροπή στο άνοιγμα αναπτύσσεται όταν η φόρτιση είναι σύμφωνα με το σχήμα:
 
+```{figure} images/enal/enallaktes.png
+---
+width: 550px
+---
+Φόρτιση για τη μέγιστη ροπή στο άνοιγμα ΑΒ και διάγραμμα ροπών
+```
+
 Στην περίπτωση αυτή, η ροπή στην στήριξη του προβόλου (Α) είναι:
 $M_A=-p_{E}\cdot\dfrac{L_{πρ}^2}{2}=-4.0\text{kN/m}\cdot\dfrac{(2.0\text{m})^2}{2}=-8.0\text{kNm}$
 
@@ -62,5 +69,3 @@ $M_A=-p_{E}\cdot\dfrac{L_{πρ}^2}{2}=-4.0\text{kN/m}\cdot\dfrac{(2.0\text{m})^2
 $M_{AB,μέσο}=\dfrac{M_A+M_B}{2}+\dfrac{p_{\Delta}\cdot L_{AB}^2}{8}=\dfrac{-8.0\text{kNm}+0.0\text{kNm}}{2}+\dfrac{8.0\text{kN/m}\cdot (4.0\text{m})^2}{8}=12.0\text{kNm}$
 
 Παρατηρείται ότι η τιμή αυτή είναι μεγαλύτερη από αυτήν που προέκυψε στην περίπτωση που εφαρμόστηκε η καθολική φόρτιση με το δυσμενή συνδυασμό
-
-<!-- ![](images/enal/enallaktes.png){style=background:white;width:550px}  -->
